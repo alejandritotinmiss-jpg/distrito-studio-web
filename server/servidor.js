@@ -14,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 import { ESTADO_POR_ERROR, CAMPO_TRAMPA, validarSolicitud, leerClave } from './contrato.js';
 import { crearAlmacen } from './almacen.js';
+import { crearAviso } from './aviso.js';
 import { hashesScriptsEnLinea, construirCsp, cabecerasSeguridad, crearLimitador } from './seguridad.js';
 
 /** @typedef {import('./contrato.js').CodigoError} CodigoError */
@@ -80,7 +81,8 @@ function paginaRespuesta(titulo, lineas) {
   return `<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escaparHtml(titulo)} · Distrito Studio</title>
-<style>body{font:16px/1.6 system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1.5rem;color:#29251e;background:#f4efe5}a{color:#6e4f13}</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<style>body{font:17px/1.6 system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1.5rem;color:#f4f2f8;background:#0a0a0a}h1{font-size:2.25rem;line-height:1.1;letter-spacing:-.03em}a{color:#b08cff;font-weight:600}</style>
 </head><body><h1>${escaparHtml(titulo)}</h1>${lineas.map((l) => `<p>${escaparHtml(l)}</p>`).join('')}
 <p><a href="/#presupuesto">Volver al formulario</a></p></body></html>`;
 }
@@ -137,12 +139,14 @@ async function leerFormulario(cuerpo, tipoContenido) {
  *   carpetaPublica?: string,
  *   carpetaDatos?: string,
  *   limiteEnvios?: { maximo: number, ventanaMs: number },
+ *   aviso?: { canales: string[], avisar: (s: import('./aviso.js').SolicitudAvisada) => Promise<unknown> },
  * }} [opciones]
  */
 export async function crearServidor(opciones = {}) {
   const carpetaPublica = path.resolve(opciones.carpetaPublica ?? path.join(RAIZ, 'public'));
   const carpetaDatos = path.resolve(opciones.carpetaDatos ?? process.env.DATA_DIR ?? path.join(RAIZ, 'data'));
   const almacen = await crearAlmacen({ carpeta: carpetaDatos });
+  const aviso = opciones.aviso ?? crearAviso({ registrar });
   const limitador = crearLimitador(opciones.limiteEnvios ?? { maximo: 5, ventanaMs: 10 * 60 * 1000 });
   const cabeceras = cabecerasSeguridad(construirCsp(await hashesScriptsEnLinea(carpetaPublica)));
 
@@ -245,6 +249,8 @@ export async function crearServidor(opciones = {}) {
       const { id, duplicada } = await almacen.guardar(resultado.datos, clave);
       registrar('info', duplicada ? 'solicitud_duplicada' : 'solicitud_guardada', { id });
       responderExito(req, res, duplicada ? 200 : 201, { ok: true, id, duplicada });
+      // Aviso al estudio (email o webhook), sin esperar: no retrasa la respuesta y un fallo no la cambia.
+      if (!duplicada) aviso.avisar({ ...resultado.datos, id }).catch(() => {});
     } catch (error) {
       registrar('error', 'almacen_fallo', { codigo: /** @type {NodeJS.ErrnoException} */ (error).code });
       responderError(req, res, 'almacen_no_disponible', { extra: { 'Retry-After': '60' } });
@@ -296,8 +302,9 @@ export async function crearServidor(opciones = {}) {
         ...cabeceras,
         'Content-Type': tipo,
         'Content-Length': String(cuerpo.length),
-        // HTML siempre fresco; el resto, una hora (los nombres de archivo no llevan huella).
-        'Cache-Control': ext === '.html' ? 'no-cache' : 'public, max-age=3600',
+        // HTML, CSS y JS siempre frescos (cambian con cada edición y sus nombres no llevan huella);
+        // imágenes y fuentes, una hora.
+        'Cache-Control': ['.html', '.css', '.js', '.mjs'].includes(ext) ? 'no-cache' : 'public, max-age=3600',
       });
       res.end(req.method === 'HEAD' ? undefined : cuerpo);
     } catch {
@@ -354,16 +361,17 @@ export async function crearServidor(opciones = {}) {
   servidor.headersTimeout = 10_000;
   servidor.on('close', () => limitador.detener());
 
-  return { servidor, almacen };
+  return { servidor, almacen, aviso };
 }
 
 // Arranque directo: node server/servidor.js
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const puerto = Number(process.env.PORT || 3000);
   const host = process.env.HOST || '127.0.0.1';
-  const { servidor, almacen } = await crearServidor();
+  const { servidor, almacen, aviso } = await crearServidor();
   servidor.listen(puerto, host, () => {
-    registrar('info', 'arranque', { url: `http://${host}:${puerto}`, solicitudesGuardadas: almacen.total() });
+    registrar('info', 'arranque', { url: `http://${host}:${puerto}`, solicitudesGuardadas: almacen.total(), avisos: aviso.canales });
+    if (!aviso.canales.length) process.stdout.write('Aviso de solicitudes nuevas: desactivado (ver server/aviso.js para activarlo por email o webhook)\n');
     process.stdout.write(`\nDistrito Studio en http://${host}:${puerto}\n\n`);
   });
   const parar = () => servidor.close(() => process.exit(0));

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Al publicar en el dominio definitivo, añadid la línea:
+# Sitemap: https://DOMINIO/sitemap.xml

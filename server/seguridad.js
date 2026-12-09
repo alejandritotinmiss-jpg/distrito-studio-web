@@ -35,10 +35,10 @@ export function construirCsp(hashes) {
   return [
     "default-src 'self'",
     `script-src 'self' ${hashes.join(' ')}`.trim(),
-    // 'unsafe-inline' en estilos: el kit de diseño usa atributos style="--h: 2" para la altura
-    // de cada sección. Los estilos en línea no ejecutan código; el riesgo es mucho menor que en scripts.
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com",
+    // 'unsafe-inline' en estilos: la página de respuesta sin JavaScript lleva su <style> y el
+    // JavaScript escribe variables CSS en style. Los estilos en línea no ejecutan código.
+    "style-src 'self' 'unsafe-inline'",
+    "font-src 'self'",
     "img-src 'self' data: blob:",
     "connect-src 'self'",
     "form-action 'self'",
