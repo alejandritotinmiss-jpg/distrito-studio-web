@@ -283,3 +283,27 @@ describe('archivos estáticos y cabeceras', () => {
     assert.equal((await res.text()).length, 0);
   });
 });
+
+describe('aviso al estudio', () => {
+  test('avisa una vez por solicitud nueva; ni por duplicados ni por bots; y un aviso que falla no cambia la respuesta', async () => {
+    /** @type {{ id: string, email: string }[]} */
+    const avisadas = [];
+    const aviso = { canales: ['prueba'], avisar: async (/** @type {any} */ s) => { avisadas.push(s); throw new Error('caído'); } };
+    const s = await arrancar({ aviso, limiteEnvios: { maximo: 1000, ventanaMs: 60_000 } });
+    try {
+      const clave = randomUUID();
+      const primera = await s.enviar(formulario({ clave }));
+      assert.equal(primera.status, 201);
+      const { id } = await primera.json();
+      assert.equal((await s.enviar(formulario({ clave }))).status, 200);
+      assert.equal((await s.enviar(formulario({ sitio_web: 'http://spam.example' }))).status, 201);
+      await new Promise((r) => setImmediate(r));
+      assert.equal(avisadas.length, 1);
+      assert.equal(avisadas[0].id, id);
+      assert.equal(avisadas[0].email, 'ana@empresa.example');
+    } finally {
+      await s.cerrar();
+      await rm(s.carpetaDatos, { recursive: true, force: true });
+    }
+  });
+});

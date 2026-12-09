@@ -1,11 +1,6 @@
 # Solicitudes recibidas: contienen datos personales, nunca al repositorio
 data/
 
-# Capturas y estado de las comprobaciones de diseño
-public/.taste-skill/
-public/shots/
-public/tiles/
-
 node_modules/
 
 # Archivos del sistema (Windows, OneDrive, macOS)

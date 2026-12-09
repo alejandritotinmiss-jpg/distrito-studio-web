@@ -5,21 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Página no encontrada · Distrito Studio</title>
 <meta name="robots" content="noindex">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/system.css">
-<style>
-:root { --p-bg: #ffffff; --p-surface: #f3f2f7; --p-ink: #0a0a0a; --p-muted: #646464; --p-accent: #8039fb; --p-accent-ink: #fff; --p-action: #8039fb; --p-action-ink: #fff;
-  --font-display: Georgia, serif; --font-text: system-ui, sans-serif; --display-weight: 400; }
-main { max-width: 40rem; margin: 0 auto; padding: 120px 24px; }
-h1 { font-size: var(--t-h2); }
-p { font-size: var(--t-body); line-height: 1.7; }
-</style>
+<link rel="stylesheet" href="/css/estilos.css">
 </head>
-<body>
-<main>
+<body class="pagina-legal">
+<header class="cabecera cabecera--simple">
+  <a class="cabecera__logo" href="/"><img src="/img/logo-blanco.png" width="173" height="32" alt="Distrito Studio"></a>
+</header>
+<main class="legal legal--404" id="contenido">
+  <p class="etiqueta">Error 404</p>
   <h1>Esta página no existe</h1>
-  <p>Puede que el enlace esté mal escrito o que la página se haya movido.</p>
-  <p><a class="link" href="/">Ir al inicio de Distrito Studio</a></p>
+  <p class="legal__entradilla">Puede que el enlace esté mal escrito o que la página se haya movido.</p>
+  <div class="botones">
+    <a class="boton boton--principal" href="/">Ir al inicio <span class="boton__flecha" aria-hidden="true">→</span></a>
+    <a class="enlace enlace--fuerte" href="/#contacto">Pedir presupuesto</a>
+  </div>
 </main>
 </body>
 </html>
