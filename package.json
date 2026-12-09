@@ -1,0 +1,14 @@
+{
+  "name": "distrito-studio-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page de Distrito Studio (inicio, servicios y formulario de presupuesto) con servidor local sin dependencias.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/servidor.js",
+    "test": "node --test --test-reporter=spec \"test/*.test.js\""
+  }
+}

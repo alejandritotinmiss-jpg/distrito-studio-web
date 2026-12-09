@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="es" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Distrito Studio: estudio de desarrollo web para empresas</title>
+<meta name="description" content="Diseñamos y programamos sitios web, tiendas online y producto digital a medida. Pide presupuesto desde el formulario y te contestamos por email.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Distrito Studio">
+<meta property="og:title" content="Distrito Studio: estudio de desarrollo web para empresas">
+<meta property="og:description" content="Sitios web, tiendas online y producto digital a medida, del diseño a la publicación.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<!-- <link rel="canonical" href="https://[dominio de Distrito Studio]/"> pendiente: el dominio no está confirmado -->
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  /* colores del logo de Distrito: blanco, negro y morado #8039fb (start.mjs brand) */
+  --p-bg: #ffffff; --p-surface: #f3f2f7; --p-ink: #0a0a0a; --p-muted: #646464;
+  --p-accent: #8039fb; --p-accent-ink: #ffffff; --p-action: #8039fb; --p-action-ink: #ffffff;
+  --p-inv-bg: #0a0a0a; --p-inv-surface: #171717; --p-inv-ink: #ffffff; --p-inv-muted: #979797;
+  --p-inv-accent: #8039fb; --p-inv-accent-ink: #ffffff; --p-inv-action: #8039fb; --p-inv-action-ink: #ffffff;
+  --font-display: "Geist", system-ui, sans-serif;
+  --font-text: "Geist", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.045em;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/code/fragment.css">
+<link rel="stylesheet" href="css/pagina.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+</head>
+<body>
+<!-- type: service (estudio de desarrollo web: se contrata a personas)
+     deal: hero split, nav nav-split, close close-type, footer footer-dark (pasa a oscuro con la marca), rhythm space, buttons arrow,
+           logo del cliente en lugar de la marca dealt, colores del cliente (start.mjs brand: blanco, negro, morado #8039fb), type geist (Geist; source-serif, la primera, fallaba hero-lines), grounds none (kind other)
+     moments: word-highlight en #enfoque -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Saltar al contenido</a>
+    <a class="nav__logo" href="#top"><img class="logo" src="img/logo-tinta.png" width="173" height="32" alt="Distrito Studio"></a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item"><a class="nav__link" href="#top">Inicio</a></div>
+      <div class="nav__item"><a class="nav__link" href="#servicios">Servicios</a></div>
+      <div class="nav__item"><a class="nav__link" href="#enfoque">Enfoque</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#presupuesto">Pedir presupuesto</a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- INICIO -->
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <h1 id="hero-h">Estudio de desarrollo web para empresas</h1>
+        <p class="hero__lead">Diseñamos y programamos sitios web, tiendas online y producto digital a medida, y te lo entregamos publicado y funcionando.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#presupuesto">Pedir presupuesto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+      </div>
+      <div class="hero__media hero__media--code span-6 start-7">
+        <!-- Versión resumida de validarSolicitud() en server/contrato.js, la validación real del formulario de esta web -->
+        <div class="stage stage--fade-b"><div class="at-rise fit" style="--fit-max:440px;--ax:max(24px, 50% - 220px);--ay:56px;--ay-sm:24px">
+          <div class="ui ui-panel ui-code" data-ui="code" role="img" aria-label="Editor de código con la función que valida el formulario de presupuesto de esta web">
+            <div class="ui-code__tabs">
+              <span class="ui-code__tab is-on"><i class="ui-code__lang">JS</i>contrato.js</span>
+              <span class="ui-code__tab"><i class="ui-code__lang">JS</i>servidor.js</span>
+              <span class="ui-spacer"></span>
+              <span class="ui-chip ui-chip--plain ui-code__chip" data-code-chip>Validación</span>
+            </div>
+            <pre class="ui-code__pre"><code><span class="ui-code__ln" data-n="112"><span class="k">export function</span> <span class="f">validar</span>(e) {</span>
+<span class="ui-code__ln" data-n="113">  <span class="k">const</span> avisos = {};</span>
+<span class="ui-code__ln is-mark" data-n="114">  <span class="k">if</span> (!<span class="f">esEmail</span>(e.email))</span>
+<span class="ui-code__ln" data-n="115">    avisos.email = AVISO.email;</span>
+<span class="ui-code__ln" data-n="116" data-note="Pide al menos 20 caracteres de mensaje.">  <span class="k">if</span> (<span class="f">largo</span>(e.mensaje) &lt; <span class="n">20</span>)</span>
+<span class="ui-code__ln" data-n="117">    avisos.mensaje = AVISO.msj;</span>
+<span class="ui-code__ln" data-n="118" data-note="Solo acepta los cuatro tipos de proyecto.">  <span class="k">if</span> (!TIPOS[e.tipo])</span>
+<span class="ui-code__ln" data-n="119">    avisos.tipo = AVISO.tipo;</span>
+<span class="ui-code__ln" data-n="120">  <span class="c">// igual en el navegador</span></span>
+<span class="ui-code__ln" data-n="121">  <span class="k">return</span> avisos;</span>
+<span class="ui-code__ln" data-n="122">}</span></code></pre>
+            <div class="ui-code__hint" data-code-hint><span class="ui-dot"></span><span data-code-text>Rechaza un email sin dominio antes de guardarlo.</span></div>
+          </div>
+        </div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- SERVICIOS: lista a la izquierda; a la derecha, la ventana muestra el tipo de web de la fila activa -->
+  <section class="section g2m" id="servicios" aria-labelledby="servicios-h">
+    <div class="wrap grid grid--top fill" data-peek>
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="servicios-h">Servicios. <span class="muted">Del primer boceto a la web publicada.</span></h2>
+          </div>
+          <ul class="rows">
+            <li data-peek-to="web" tabindex="0"><span class="rows__name">Sitios web</span><p>Webs de empresa y landing pages, diseñadas para leerse bien en el móvil y publicadas en tu dominio.</p><span class="rows__value">Precio a consultar</span></li>
+            <li data-peek-to="tienda" tabindex="0"><span class="rows__name">Tiendas online</span><p>Catálogo, carrito y pago online para vender tus productos desde tu propia web.</p><span class="rows__value">Precio a consultar</span></li>
+            <li data-peek-to="producto" tabindex="0"><span class="rows__name">Producto digital</span><p>Aplicaciones web a medida: áreas de cliente, paneles internos y herramientas para tu equipo.</p><span class="rows__value">Precio a consultar</span></li>
+          </ul>
+        </div>
+        <div class="frame frame--fill span-6 start-7 vista">
+          <!-- Las tres ventanas son SVG en línea, no imágenes: muestran la estructura típica de cada servicio -->
+          <div class="ui vista__ventana" data-peek-for="web">
+            <div class="vista__barra"><i></i><i></i><i></i><span class="vista__url"></span></div>
+            <svg class="vista__dibujo" viewBox="0 0 560 460" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Esquema de un sitio web de empresa en el navegador: menú, titular, botón y tres bloques de contenido">
+              <rect class="s-tinta" x="24" y="26" width="72" height="14" rx="4"/>
+              <rect class="s-suave" x="290" y="29" width="44" height="8" rx="4"/><rect class="s-suave" x="346" y="29" width="44" height="8" rx="4"/><rect class="s-suave" x="402" y="29" width="44" height="8" rx="4"/>
+              <rect class="s-acento" x="462" y="19" width="74" height="28" rx="6"/>
+              <rect class="s-tinta" x="24" y="90" width="420" height="22" rx="4"/><rect class="s-tinta" x="24" y="122" width="420" height="22" rx="4"/><rect class="s-tinta" x="24" y="154" width="240" height="22" rx="4"/>
+              <rect class="s-acento" x="24" y="198" width="132" height="34" rx="6"/>
+              <rect class="s-tono" x="24" y="256" width="512" height="110" rx="6"/>
+              <rect class="s-suave" x="24" y="384" width="160" height="56" rx="4"/><rect class="s-suave" x="200" y="384" width="160" height="56" rx="4"/><rect class="s-suave" x="376" y="384" width="160" height="56" rx="4"/>
+            </svg>
+          </div>
+          <div class="ui vista__ventana" data-peek-for="tienda" hidden>
+            <div class="vista__barra"><i></i><i></i><i></i><span class="vista__url"></span></div>
+            <svg class="vista__dibujo" viewBox="0 0 560 460" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Esquema de una tienda online: menú con carrito, filtros y una cuadrícula de productos con precio y botón de compra">
+              <rect class="s-tinta" x="24" y="26" width="72" height="14" rx="4"/>
+              <rect class="s-suave" x="346" y="29" width="44" height="8" rx="4"/><rect class="s-suave" x="402" y="29" width="44" height="8" rx="4"/>
+              <rect class="s-acento" x="508" y="19" width="28" height="28" rx="6"/><text class="s-texto" x="522" y="38" text-anchor="middle">2</text>
+              <rect class="s-tinta" x="24" y="70" width="70" height="26" rx="13"/>
+              <rect class="s-borde" x="104.5" y="70.5" width="70" height="25" rx="12.5"/><rect class="s-borde" x="184.5" y="70.5" width="70" height="25" rx="12.5"/><rect class="s-borde" x="264.5" y="70.5" width="70" height="25" rx="12.5"/>
+              <g id="producto-uno">
+                <rect class="s-tono" x="24" y="118" width="160" height="96" rx="6"/>
+                <rect class="s-suave" x="24" y="224" width="128" height="8" rx="4"/>
+                <rect class="s-tinta" x="24" y="240" width="58" height="10" rx="4"/>
+                <rect class="s-borde-acento" x="24.5" y="258.5" width="159" height="21" rx="6"/>
+              </g>
+              <use href="#producto-uno" x="176"/><use href="#producto-uno" x="352"/>
+              <use href="#producto-uno" y="176"/><use href="#producto-uno" x="176" y="176"/><use href="#producto-uno" x="352" y="176"/>
+            </svg>
+          </div>
+          <div class="ui vista__ventana" data-peek-for="producto" hidden>
+            <div class="vista__barra"><i></i><i></i><i></i><span class="vista__url"></span></div>
+            <svg class="vista__dibujo" viewBox="0 0 560 460" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Esquema de una aplicación web: barra lateral de navegación, tabla de registros y un panel de detalle">
+              <rect class="s-suave" x="0" y="0" width="136" height="460"/>
+              <rect class="s-tinta" x="20" y="24" width="80" height="12" rx="4"/>
+              <rect class="s-acento" x="20" y="60" width="96" height="10" rx="4"/><rect class="s-medio" x="20" y="84" width="96" height="10" rx="4"/><rect class="s-medio" x="20" y="108" width="96" height="10" rx="4"/><rect class="s-medio" x="20" y="132" width="96" height="10" rx="4"/>
+              <rect class="s-tinta" x="156" y="26" width="112" height="14" rx="4"/>
+              <rect class="s-acento" x="330" y="20" width="64" height="26" rx="6"/>
+              <rect class="s-resalte" x="136" y="120" width="276" height="56"/>
+              <g id="fila-uno">
+                <rect class="s-linea" x="156" y="64" width="238" height="1"/>
+                <circle class="s-suave" cx="178" cy="92" r="11"/>
+                <rect class="s-suave" x="200" y="88" width="120" height="8" rx="4"/>
+                <rect class="s-tono" x="338" y="84" width="48" height="16" rx="8"/>
+              </g>
+              <use href="#fila-uno" y="56"/><use href="#fila-uno" y="112"/><use href="#fila-uno" y="168"/><use href="#fila-uno" y="224"/>
+              <rect class="s-linea" x="412" y="0" width="1" height="460"/>
+              <rect class="s-tinta" x="432" y="26" width="96" height="14" rx="4"/>
+              <rect class="s-suave" x="432" y="56" width="108" height="10" rx="4"/><rect class="s-suave" x="432" y="78" width="108" height="10" rx="4"/><rect class="s-suave" x="432" y="100" width="60" height="10" rx="4"/>
+              <rect class="s-acento" x="432" y="372" width="108" height="30" rx="6"/>
+            </svg>
+          </div>
+        </div>
+    </div>
+  </section>
+
+  <!-- ENFOQUE: el momento word-highlight (una frase que pasa a tinta palabra a palabra al cruzar el centro) -->
+  <section class="section statement" id="enfoque" data-moment="word-highlight" aria-label="Enfoque">
+    <div class="wrap">
+      <p class="t-label">Cómo entregamos</p>
+      <p class="mo-wh__text">Cada web que entregamos se diseña primero para el móvil, se puede usar entera con teclado o con lector de pantalla y comprueba cada formulario <strong>dos veces</strong>: en tu navegador y en el servidor.</p>
+    </div>
+  </section>
+
+  <!-- PRESUPUESTO: el formulario. Envía a /api/solicitudes (server/servidor.js); sin JavaScript también funciona (action). -->
+  <section class="section" id="presupuesto" style="--hm: 2" aria-labelledby="presupuesto-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5 stack-6">
+          <div class="section-head">
+            <h2 id="presupuesto-h">Presupuesto para tu proyecto</h2>
+            <p>Cuéntanos qué necesitas y para cuándo. Con eso te escribimos por email, con preguntas o con una propuesta.</p>
+          </div>
+          <ol class="pasos">
+            <li><span class="pasos__n">1</span><span>Rellenas el formulario. Basta con lo que sepas hoy.</span></li>
+            <li><span class="pasos__n">2</span><span>Leemos tu mensaje y te respondemos al email que nos dejes.</span></li>
+            <li><span class="pasos__n">3</span><span>Si el proyecto encaja, preparamos el presupuesto por escrito.</span></li>
+          </ol>
+        </div>
+        <div class="span-6 start-7 formulario">
+          <form class="form" id="form-presupuesto" action="/api/solicitudes" method="post" enctype="multipart/form-data" data-endpoint="/api/solicitudes"
+                data-sent="Tu solicitud de presupuesto ha llegado. Te contestamos por email."
+                data-failed="No se ha enviado: falló la conexión o el servidor. Lo que escribiste sigue aquí; inténtalo de nuevo en un minuto."
+                data-sending="Enviando"
+                data-fix="Hay {n} campos por corregir. Están marcados debajo de cada uno." novalidate>
+            <input type="hidden" name="clave" value="" data-clave>
+            <div class="trampa" hidden>
+              <label for="f-sitio">No rellenes este campo</label>
+              <input id="f-sitio" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="field"><label for="f-nombre">Nombre</label>
+              <input id="f-nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="f-nombre-err">
+              <p class="field__error" id="f-nombre-err" hidden>Escribe tu nombre (entre 2 y 80 caracteres).</p></div>
+            <div class="field"><label for="f-email">Email</label>
+              <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" aria-describedby="f-email-err">
+              <p class="field__error" id="f-email-err" hidden>Escribe un email con @ y dominio, como nombre@empresa.es.</p></div>
+            <div class="field"><label for="f-empresa">Empresa (opcional)</label>
+              <input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120" aria-describedby="f-empresa-err">
+              <p class="field__error" id="f-empresa-err" hidden>El nombre de la empresa no puede pasar de 120 caracteres.</p></div>
+            <div class="field"><label for="f-tipo">Tipo de proyecto</label>
+              <select id="f-tipo" name="tipo" required aria-describedby="f-tipo-err">
+                <option value="">Elige una opción</option>
+                <option value="web">Sitio web</option>
+                <option value="tienda">Tienda online</option>
+                <option value="producto">Producto digital</option>
+                <option value="otro">Otro o aún no lo sé</option>
+              </select>
+              <p class="field__error" id="f-tipo-err" hidden>Elige qué tipo de proyecto tienes en mente.</p></div>
+            <div class="field field--full"><label for="f-mensaje">Qué necesitas</label>
+              <textarea id="f-mensaje" name="mensaje" rows="4" required minlength="20" maxlength="2000" aria-describedby="f-mensaje-ayuda f-mensaje-err"></textarea>
+              <p class="t-small" id="f-mensaje-ayuda">Qué quieres conseguir, si ya tienes web y una fecha si la hay.</p>
+              <p class="field__error" id="f-mensaje-err" hidden>Cuéntanos el proyecto en 20 caracteres o más (máximo 2000).</p></div>
+            <div class="field field--full field--check">
+              <input id="f-privacidad" name="privacidad" type="checkbox" value="si" required aria-describedby="f-privacidad-err">
+              <label for="f-privacidad">He leído la <a href="privacidad.html">política de privacidad</a> y acepto que guardéis mis datos para responderme.</label>
+              <p class="field__error" id="f-privacidad-err" hidden>Marca la casilla para que podamos guardar tus datos y responderte.</p></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">Pedir presupuesto</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h">Cuéntanos tu proyecto</h2>
+        <p class="t-small muted">Respondemos por email a cada solicitud.</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="#presupuesto">Pedir presupuesto<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <a class="nav__logo" href="#top"><img class="logo logo--pie" src="img/logo-blanco.png" width="259" height="48" alt="Distrito Studio" loading="lazy"></a>
+          <p class="footer__lede">Estudio de desarrollo web y digital.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Servicios</h3><ul><li><a href="#servicios">Sitios web</a></li><li><a href="#servicios">Tiendas online</a></li><li><a href="#servicios">Producto digital</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Estudio</h3><ul><li><a href="#enfoque">Enfoque</a></li><li><a href="#presupuesto">Formulario</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Legal</h3><ul><li><a href="privacidad.html">Privacidad</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 Distrito Studio &nbsp; <a href="privacidad.html">Privacidad</a></span>
+        <div class="socials"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Barra fija en móvil: aparece cuando el botón del inicio ya no se ve (la gestiona system.js) -->
+<nav class="actionbar" aria-label="Acciones rápidas">
+  <a class="btn btn--primary" href="#presupuesto">Pedir presupuesto</a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="js/solicitud.js"></script>
+</body>
+</html>

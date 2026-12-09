@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Distrito Studio · Webs, tiendas online y apps a medida para empresas</title>
+<meta name="description" content="Diseñamos y programamos sitios web, tiendas online y aplicaciones para empresas. Responde tres preguntas y te decimos qué servicio te encaja.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Distrito Studio">
+<meta property="og:title" content="Distrito Studio · Webs, tiendas online y apps a medida">
+<meta property="og:description" content="Tres preguntas y te decimos qué servicio te encaja. Luego pides presupuesto con todo apuntado.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/estilos.css">
+<!-- Datos estructurados para buscadores (no se ejecutan). Añadid "url", "logo", "email" y "address"
+     cuando sean los reales: aquí no se ponen datos de ejemplo. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Distrito Studio",
+  "description": "Estudio de desarrollo web: sitios web, tiendas online y aplicaciones web a medida para empresas.",
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Servicios",
+    "itemListElement": [
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Sitios web", "description": "Webs de empresa y landing pages, pensadas para leerse bien en el móvil y publicadas en tu dominio." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Tiendas online", "description": "Catálogo, carrito y pago online para vender tus productos desde tu propia web." } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Producto digital", "description": "Aplicaciones web a medida: áreas de cliente, paneles internos y herramientas para tu equipo." } }
+    ]
+  }
+}
+</script>
+<!-- Marca la página como "con JavaScript" antes de pintar, para que las entradas no parpadeen -->
+<script src="js/arranque.js"></script>
+</head>
+<!-- WhatsApp: [PENDIENTE] poned el número en formato internacional, solo cifras (ej. 34 + número).
+     Mientras esté vacío, el botón flotante, el dato de contacto y "Enviarlo por WhatsApp" no aparecen. -->
+<body data-whatsapp="">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<header class="cabecera">
+  <a class="cabecera__logo" href="#inicio"><img src="img/logo-blanco.png" width="173" height="32" alt="Distrito Studio"></a>
+  <nav class="cabecera__nav" aria-label="Principal">
+    <a class="enlace" href="#servicios">Servicios</a>
+    <a class="enlace" href="#trabajo">Trabajo</a>
+    <a class="destacado" href="#elegir"><span class="destacado__punto" aria-hidden="true"></span>¿Qué necesitas?</a>
+    <a class="enlace" href="#contacto">Contacto</a>
+  </nav>
+  <a class="boton boton--principal boton--cabecera" href="#contacto">Pedir presupuesto</a>
+</header>
+
+<main id="contenido">
+
+  <!-- 1 · INICIO -->
+  <section class="inicio" id="inicio" aria-labelledby="titular">
+    <p class="inicio__antetitulo" data-revela="fundido">Distrito Studio · Estudio de desarrollo web · <span class="ejemplo">[EJEMPLO]</span> Madrid</p>
+    <h1 class="titular" id="titular" data-titular>
+      <span class="titular__linea">Webs, tiendas online</span>
+      <span class="titular__linea">y apps a medida</span>
+      <span class="titular__linea">para tu empresa.</span>
+    </h1>
+    <div class="inicio__pie">
+      <div class="inicio__texto" data-revela="sube">
+        <p class="entradilla">Las diseñamos, las programamos y te las entregamos publicadas y funcionando. Tú nos cuentas qué necesita tu negocio; del resto nos encargamos nosotros.</p>
+        <div class="botones">
+          <a class="boton boton--principal" href="#contacto">Pedir presupuesto <span class="boton__flecha" aria-hidden="true">→</span></a>
+          <a class="enlace enlace--fuerte" href="#elegir">No sé qué necesito</a>
+        </div>
+      </div>
+      <div class="hueco hueco--inicio" data-revela="lado">
+        <span class="hueco__etiqueta">Espacio para foto</span>
+        <p>Foto ideal: el equipo de Distrito revisando una web con un cliente en una mesa de trabajo, portátil abierto, luz natural, sin posar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 · SERVICIOS -->
+  <section class="servicios" id="servicios" aria-labelledby="servicios-titulo">
+    <div class="servicios__cabeza" data-revela="sube">
+      <p class="etiqueta">01 — 03</p>
+      <h2 id="servicios-titulo">Servicios</h2>
+      <p class="servicios__ayuda">Pasa el cursor o toca cada uno para ver qué incluye.</p>
+    </div>
+
+    <div class="servicios__lista" data-servicios>
+      <details class="servicio" name="servicio" data-servicio="web" open>
+        <summary class="servicio__fila" data-revela="lado">
+          <span class="servicio__num">01</span>
+          <span class="servicio__nombre">Sitios web</span>
+          <span class="servicio__signo" aria-hidden="true"></span>
+        </summary>
+        <div class="servicio__detalle">
+          <p class="servicio__resumen">Webs de empresa y landing pages, pensadas para leerse bien en el móvil y publicadas en tu dominio.</p>
+          <ul class="servicio__incluye">
+            <li>Diseño a medida de tu marca</li>
+            <li>Textos y estructura revisados contigo</li>
+            <li>Formulario de contacto que te llega por email</li>
+          </ul>
+          <p class="servicio__precio">Precio a consultar</p>
+          <a class="enlace enlace--fuerte" href="#contacto" data-prellenar="web">Pedir presupuesto de una web <span aria-hidden="true">→</span></a>
+          <div class="hueco hueco--muestra" data-muestra>
+            <span class="hueco__etiqueta">Espacio para foto</span>
+            <p>Foto ideal: una web hecha por el estudio abierta en un portátil sobre una mesa, luz de día.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="servicio" name="servicio" data-servicio="tienda">
+        <summary class="servicio__fila" data-revela="lado">
+          <span class="servicio__num">02</span>
+          <span class="servicio__nombre">Tiendas online</span>
+          <span class="servicio__signo" aria-hidden="true"></span>
+        </summary>
+        <div class="servicio__detalle">
+          <p class="servicio__resumen">Catálogo, carrito y pago online para vender tus productos desde tu propia web.</p>
+          <ul class="servicio__incluye">
+            <li>Catálogo con fotos, variantes y precios</li>
+            <li>Pago con tarjeta y gestión de pedidos</li>
+            <li>Panel para que actualices tú los productos</li>
+          </ul>
+          <p class="servicio__precio">Precio a consultar</p>
+          <a class="enlace enlace--fuerte" href="#contacto" data-prellenar="tienda">Pedir presupuesto de una tienda <span aria-hidden="true">→</span></a>
+          <div class="hueco hueco--muestra" data-muestra>
+            <span class="hueco__etiqueta">Espacio para foto</span>
+            <p>Foto ideal: un móvil en la mano con la ficha de un producto de una tienda hecha por el estudio.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="servicio" name="servicio" data-servicio="producto">
+        <summary class="servicio__fila" data-revela="lado">
+          <span class="servicio__num">03</span>
+          <span class="servicio__nombre">Producto digital</span>
+          <span class="servicio__signo" aria-hidden="true"></span>
+        </summary>
+        <div class="servicio__detalle">
+          <p class="servicio__resumen">Aplicaciones web a medida: áreas de cliente, paneles internos y herramientas para tu equipo.</p>
+          <ul class="servicio__incluye">
+            <li>Acceso con usuario y permisos</li>
+            <li>Panel de gestión con tus datos</li>
+            <li>Conexión con las herramientas que ya usas</li>
+          </ul>
+          <p class="servicio__precio">Precio a consultar</p>
+          <a class="enlace enlace--fuerte" href="#contacto" data-prellenar="producto">Pedir presupuesto de una app <span aria-hidden="true">→</span></a>
+          <div class="hueco hueco--muestra" data-muestra>
+            <span class="hueco__etiqueta">Espacio para foto</span>
+            <p>Foto ideal: la pantalla del panel interno de un cliente (con los datos difuminados) y una persona trabajando al lado.</p>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <!-- Imagen que sigue al cursor (solo escritorio con ratón y movimiento permitido). La rellena js/interacciones.js -->
+    <div class="seguidor" data-seguidor aria-hidden="true"></div>
+  </section>
+
+  <!-- 3 · TRABAJO · [PENDIENTE] 2 o 3 proyectos reales: cliente, sector, qué se hizo, captura y enlace.
+       Las tarjetas se apilan al hacer scroll (CSS position: sticky, sin JavaScript). -->
+  <section class="trabajo" id="trabajo" aria-labelledby="trabajo-titulo">
+    <div class="trabajo__cabeza" data-revela="sube">
+      <p class="etiqueta">Proyectos</p>
+      <h2 id="trabajo-titulo">Trabajo</h2>
+      <p class="trabajo__ayuda"><span class="ejemplo">[PENDIENTE]</span> Proyectos reales del estudio, con permiso de cada cliente.</p>
+    </div>
+    <ol class="casos">
+      <li class="caso" data-revela="sube">
+        <div class="caso__texto">
+          <span class="caso__num">01</span>
+          <p class="caso__cliente"><span class="ejemplo">[PENDIENTE]</span> Nombre del cliente</p>
+          <p class="caso__sector">Sector · web, tienda o app</p>
+          <p class="caso__que">Qué hicimos, en una o dos frases: qué necesitaba el cliente y qué se le entregó.</p>
+          <!-- Con la web publicada: <a class="enlace enlace--fuerte" href="https://…" rel="noopener">Ver la web <span aria-hidden="true">→</span></a> -->
+        </div>
+        <div class="hueco hueco--caso">
+          <span class="hueco__etiqueta">Espacio para captura</span>
+          <p>Captura ideal: la portada de la web del cliente en escritorio, con la versión de móvil al lado.</p>
+        </div>
+      </li>
+      <li class="caso" data-revela="sube">
+        <div class="caso__texto">
+          <span class="caso__num">02</span>
+          <p class="caso__cliente"><span class="ejemplo">[PENDIENTE]</span> Nombre del cliente</p>
+          <p class="caso__sector">Sector · web, tienda o app</p>
+          <p class="caso__que">Qué hicimos, en una o dos frases: qué necesitaba el cliente y qué se le entregó.</p>
+          <!-- Con la web publicada: <a class="enlace enlace--fuerte" href="https://…" rel="noopener">Ver la web <span aria-hidden="true">→</span></a> -->
+        </div>
+        <div class="hueco hueco--caso">
+          <span class="hueco__etiqueta">Espacio para captura</span>
+          <p>Captura ideal: la ficha de un producto de la tienda en un móvil, con el carrito abierto.</p>
+        </div>
+      </li>
+      <li class="caso" data-revela="sube">
+        <div class="caso__texto">
+          <span class="caso__num">03</span>
+          <p class="caso__cliente"><span class="ejemplo">[PENDIENTE]</span> Nombre del cliente</p>
+          <p class="caso__sector">Sector · web, tienda o app</p>
+          <p class="caso__que">Qué hicimos, en una o dos frases: qué necesitaba el cliente y qué se le entregó.</p>
+          <!-- Con la web publicada: <a class="enlace enlace--fuerte" href="https://…" rel="noopener">Ver la web <span aria-hidden="true">→</span></a> -->
+        </div>
+        <div class="hueco hueco--caso">
+          <span class="hueco__etiqueta">Espacio para captura</span>
+          <p>Captura ideal: el panel o la herramienta en uso, con los datos del cliente difuminados.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- 4 · CÓMO TRABAJAMOS: la frase se ilumina palabra a palabra al hacer scroll (js/interacciones.js) -->
+  <section class="enfoque" id="enfoque" aria-labelledby="enfoque-titulo">
+    <h2 class="etiqueta" id="enfoque-titulo">Cómo trabajamos</h2>
+    <p class="enfoque__frase" data-ilumina>Tú nos cuentas qué necesita tu negocio. Nosotros lo diseñamos, lo programamos y te lo entregamos publicado y funcionando: una web, una tienda o una app hecha para tu empresa, no sacada de una plantilla.</p>
+  </section>
+
+  <!-- 5 · ¿QUÉ NECESITAS? -->
+  <section class="elegir" id="elegir" aria-labelledby="elegir-titulo">
+    <div class="elegir__intro" data-revela="sube">
+      <p class="etiqueta">3 preguntas · sin escribir nada</p>
+      <h2 id="elegir-titulo">¿Qué necesitas?</h2>
+      <p>Responde tres preguntas y te decimos qué servicio te encaja. Después te llevamos al formulario con todo apuntado.</p>
+    </div>
+
+    <form class="selector" data-selector aria-labelledby="elegir-titulo" novalidate data-revela="fundido">
+      <div class="selector__progreso" data-progreso hidden>
+        <span class="selector__paso" data-paso-texto aria-live="polite">Paso 1 de 3</span>
+        <span class="selector__barra" aria-hidden="true"><span data-barra></span></span>
+      </div>
+
+      <fieldset class="pregunta" data-pregunta="objetivo">
+        <legend tabindex="-1">¿Qué quieres conseguir?</legend>
+        <label class="opcion"><input type="radio" name="objetivo" value="contacto"><span>Que me encuentren y me escriban</span></label>
+        <label class="opcion"><input type="radio" name="objetivo" value="vender"><span>Vender mis productos por internet</span></label>
+        <label class="opcion"><input type="radio" name="objetivo" value="herramienta"><span>Una herramienta para mi equipo o mis clientes</span></label>
+        <label class="opcion"><input type="radio" name="objetivo" value="nolose"><span>Aún no lo tengo claro</span></label>
+      </fieldset>
+
+      <fieldset class="pregunta" data-pregunta="plazo">
+        <legend tabindex="-1">¿Para cuándo lo necesitas?</legend>
+        <label class="opcion"><input type="radio" name="plazo" value="urgente"><span>En menos de un mes</span></label>
+        <label class="opcion"><input type="radio" name="plazo" value="medio"><span>En uno a tres meses</span></label>
+        <label class="opcion"><input type="radio" name="plazo" value="abierto"><span>No tengo fecha cerrada</span></label>
+      </fieldset>
+
+      <fieldset class="pregunta" data-pregunta="presupuesto">
+        <legend tabindex="-1">¿Cuánto quieres invertir, más o menos?</legend>
+        <!-- [EJEMPLO] Rangos orientativos: ajustadlos a vuestras tarifas reales -->
+        <label class="opcion"><input type="radio" name="presupuesto" value="bajo"><span>Menos de 3.000 €</span></label>
+        <label class="opcion"><input type="radio" name="presupuesto" value="medio"><span>Entre 3.000 y 10.000 €</span></label>
+        <label class="opcion"><input type="radio" name="presupuesto" value="alto"><span>Más de 10.000 €</span></label>
+        <label class="opcion"><input type="radio" name="presupuesto" value="orientar"><span>No lo sé, orientadme</span></label>
+        <p class="nota"><span class="ejemplo">[EJEMPLO]</span> Rangos orientativos, pendientes de las tarifas del estudio.</p>
+      </fieldset>
+
+      <p class="selector__aviso" data-aviso role="alert" hidden>Elige una de las opciones para seguir.</p>
+
+      <div class="selector__acciones" data-acciones hidden>
+        <button class="boton boton--texto" type="button" data-atras>Atrás</button>
+        <button class="boton boton--principal" type="button" data-siguiente>Siguiente <span class="boton__flecha" aria-hidden="true">→</span></button>
+      </div>
+
+      <div class="resultado" data-resultado tabindex="-1" hidden>
+        <p class="etiqueta">Te encaja</p>
+        <p class="resultado__servicio" data-resultado-titulo></p>
+        <ul class="resultado__motivos" data-resultado-motivos></ul>
+        <div class="resultado__no">
+          <p class="etiqueta">Lo que todavía no necesitas</p>
+          <p data-resultado-no></p>
+        </div>
+        <div class="botones">
+          <button class="boton boton--principal" type="button" data-ir-contacto>Pedir presupuesto con esto <span class="boton__flecha" aria-hidden="true">→</span></button>
+          <a class="boton boton--secundario" data-whatsapp-resultado target="_blank" rel="noopener" hidden>Enviarlo por WhatsApp</a>
+          <button class="boton boton--texto" type="button" data-reiniciar>Empezar de nuevo</button>
+        </div>
+      </div>
+
+      <!-- Sin JavaScript no hay recomendación: queda el enlace directo -->
+      <p class="sin-js">¿Lo tienes? <a class="enlace enlace--fuerte" href="#contacto">Cuéntanoslo en el formulario</a>.</p>
+    </form>
+  </section>
+
+  <!-- 6 · CONTACTO -->
+  <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+    <div class="contacto__intro" data-revela="sube">
+      <p class="etiqueta">Presupuesto</p>
+      <h2 id="contacto-titulo">Pide tu presupuesto</h2>
+      <p>Cuéntanos qué necesitas y para cuándo. Te respondemos por email con preguntas o con una propuesta.</p>
+      <dl class="datos">
+        <div><dt>Email</dt><dd><span class="ejemplo">[EJEMPLO]</span> hola@distritostudio.example</dd></div>
+        <div><dt>Dónde</dt><dd><span class="ejemplo">[EJEMPLO]</span> Madrid, España</dd></div>
+        <div data-whatsapp-dato hidden><dt>WhatsApp</dt><dd><a class="enlace enlace--fuerte" data-whatsapp-enlace data-whatsapp-texto="Hola, vengo de la web de Distrito Studio y quiero hablar de un proyecto." target="_blank" rel="noopener" hidden>Escríbenos por WhatsApp <span aria-hidden="true">→</span></a></dd></div>
+      </dl>
+    </div>
+
+    <form class="formulario" id="form-presupuesto" action="/api/solicitudes" method="post" enctype="multipart/form-data" novalidate data-formulario data-revela="sube" data-retardo="1">
+      <input type="hidden" name="clave" data-clave>
+      <div class="trampa" hidden>
+        <label for="f-sitio">Deja este campo vacío</label>
+        <input id="f-sitio" name="sitio_web" type="text" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="campo">
+        <label for="f-nombre">Nombre</label>
+        <input id="f-nombre" name="nombre" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="f-nombre-err">
+        <p class="campo__error" id="f-nombre-err" hidden>Escribe tu nombre (entre 2 y 80 caracteres).</p>
+      </div>
+      <div class="campo">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" pattern="[^\s@]+@[^\s@]+\.[^\s@]{2,}" aria-describedby="f-email-err">
+        <p class="campo__error" id="f-email-err" hidden>Escribe un email con @ y dominio, como nombre@empresa.es.</p>
+      </div>
+      <div class="campo">
+        <label for="f-empresa">Empresa (opcional)</label>
+        <input id="f-empresa" name="empresa" type="text" autocomplete="organization" maxlength="120" aria-describedby="f-empresa-err">
+        <p class="campo__error" id="f-empresa-err" hidden>El nombre de la empresa no puede pasar de 120 caracteres.</p>
+      </div>
+      <div class="campo">
+        <label for="f-tipo">Tipo de proyecto</label>
+        <select id="f-tipo" name="tipo" required aria-describedby="f-tipo-err">
+          <option value="">Elige una opción</option>
+          <option value="web">Sitio web</option>
+          <option value="tienda">Tienda online</option>
+          <option value="producto">Producto digital</option>
+          <option value="otro">Otro o aún no lo sé</option>
+        </select>
+        <p class="campo__error" id="f-tipo-err" hidden>Elige qué tipo de proyecto tienes en mente.</p>
+      </div>
+      <div class="campo campo--ancho">
+        <label for="f-mensaje">Qué necesitas</label>
+        <textarea id="f-mensaje" name="mensaje" rows="6" required minlength="20" maxlength="2000" aria-describedby="f-mensaje-ayuda f-mensaje-err"></textarea>
+        <p class="campo__ayuda" id="f-mensaje-ayuda">Qué quieres conseguir, si ya tienes web y una fecha si la hay.</p>
+        <p class="campo__error" id="f-mensaje-err" hidden>Cuéntanos el proyecto en 20 caracteres o más (máximo 2000).</p>
+      </div>
+      <div class="campo campo--ancho campo--casilla">
+        <input id="f-privacidad" name="privacidad" type="checkbox" value="si" required aria-describedby="f-privacidad-err">
+        <label for="f-privacidad">He leído la <a href="../privacidad.html">política de privacidad</a> y acepto que guardéis mis datos para responderme.</label>
+        <p class="campo__error" id="f-privacidad-err" hidden>Marca la casilla para que podamos guardar tus datos y responderte.</p>
+      </div>
+
+      <div class="formulario__envio campo--ancho">
+        <button class="boton boton--principal boton--grande" type="submit" data-enviar>Pedir presupuesto <span class="boton__flecha" aria-hidden="true">→</span></button>
+        <p class="formulario__estado" data-estado role="status" aria-live="polite"></p>
+        <a class="enlace enlace--fuerte" data-correo hidden>Abrir el mensaje en tu correo</a>
+      </div>
+    </form>
+  </section>
+</main>
+
+<a class="whatsapp-flotante" data-whatsapp-enlace data-whatsapp-texto="Hola, vengo de la web de Distrito Studio y quiero hablar de un proyecto." target="_blank" rel="noopener" hidden>Escríbenos por WhatsApp</a>
+
+<footer class="pie">
+  <p class="pie__marca" aria-hidden="true" data-revela="sube">Distrito</p>
+  <img class="pie__logo" src="img/logo-blanco.png" width="216" height="40" alt="Distrito Studio" loading="lazy">
+  <nav class="pie__nav" aria-label="Pie">
+    <a class="enlace" href="#servicios">Servicios</a>
+    <a class="enlace" href="#trabajo">Trabajo</a>
+    <a class="enlace" href="#elegir">¿Qué necesitas?</a>
+    <a class="enlace" href="#contacto">Contacto</a>
+    <a class="enlace" href="../privacidad.html">Privacidad</a>
+  </nav>
+  <p class="pie__legal">© 2026 Distrito Studio</p>
+</footer>
+
+<script src="js/recomendador.js"></script>
+<script src="js/interacciones.js"></script>
+</body>
+</html>

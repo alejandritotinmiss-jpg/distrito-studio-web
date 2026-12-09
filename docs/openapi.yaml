@@ -1,0 +1,157 @@
+openapi: 3.1.0
+info:
+  title: Distrito Studio · API del formulario de presupuesto
+  version: 1.0.0
+  description: |
+    API local del servidor `server/servidor.js`. Los tipos de origen están en `server/contrato.js`
+    (JSDoc con `// @ts-check`); este archivo los describe para quien no lea el código.
+
+    Permisos: todas las rutas son públicas y anónimas. No hay autenticación porque no hay ninguna
+    ruta que devuelva datos guardados: las solicitudes solo se leen en el propio equipo, en
+    `data/solicitudes.jsonl`.
+
+    Todas las respuestas de error tienen la misma forma (`RespuestaError`) y un `mensaje` que dice
+    cómo resolverlo. Si la petición pide `text/html` y no `application/json` (formulario sin
+    JavaScript), el servidor responde con una página HTML con el mismo contenido.
+servers:
+  - url: http://127.0.0.1:3000
+paths:
+  /api/solicitudes:
+    post:
+      summary: Recibe una solicitud de presupuesto
+      description: |
+        Orden de comprobación: límite de envíos por IP → tipo de contenido → tamaño (32 KB) →
+        lectura del formulario → campo trampa → validación → guardado idempotente.
+
+        Idempotencia: el campo `clave` (UUID) identifica el envío. Repetir la misma clave devuelve
+        `200` con `duplicada: true` y no guarda nada nuevo. Sin `clave` (formulario sin JavaScript)
+        se usa una huella SHA-256 de email + tipo + mensaje.
+
+        Campo trampa: si `sitio_web` llega relleno se responde `201` como si fuera bien, pero no se
+        guarda (para no dar pistas a un bot).
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema: { $ref: '#/components/schemas/SolicitudEntrada' }
+          application/x-www-form-urlencoded:
+            schema: { $ref: '#/components/schemas/SolicitudEntrada' }
+      responses:
+        '201':
+          description: Solicitud guardada.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RespuestaOk' }
+              example: { ok: true, id: 3f1c2b9e-6a1d-4a3e-9a51-2a7b9f0c1d22, duplicada: false }
+        '200':
+          description: Esa misma solicitud ya estaba guardada (reintento). No se guarda otra vez.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RespuestaOk' }
+              example: { ok: true, id: 3f1c2b9e-6a1d-4a3e-9a51-2a7b9f0c1d22, duplicada: true }
+        '405':
+          description: 'Método distinto de POST. Cabecera `Allow: POST`.'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RespuestaError' }
+        '413':
+          description: Cuerpo de más de 32 KB.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RespuestaError' }
+        '415':
+          description: Tipo de contenido no admitido.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RespuestaError' }
+        '422':
+          description: Algún campo no es válido. `campos` dice cuáles y cómo corregirlos.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RespuestaError' }
+              example:
+                ok: false
+                error: datos_invalidos
+                mensaje: Hay campos por corregir. Revisa los mensajes de cada campo.
+                campos:
+                  email: Escribe un email con @ y dominio, como nombre@empresa.es.
+                  mensaje: Cuéntanos el proyecto en 20 caracteres o más (máximo 2000).
+        '429':
+          description: Más de 5 envíos en 10 minutos desde la misma IP.
+          headers:
+            Retry-After: { description: Segundos hasta poder volver a enviar, schema: { type: integer } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RespuestaError' }
+        '503':
+          description: No se pudo escribir en disco. Se puede reintentar con la misma clave sin duplicar.
+          headers:
+            Retry-After: { description: Siempre 60, schema: { type: integer } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RespuestaError' }
+        '500':
+          description: Error inesperado.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RespuestaError' }
+    get:
+      summary: No permitido
+      responses:
+        '405': { description: Solo se acepta POST. }
+  /api/salud:
+    get:
+      summary: Estado del servidor
+      responses:
+        '200':
+          description: El servidor está en marcha.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, estado]
+                properties:
+                  ok: { const: true }
+                  estado: { type: string, example: en marcha }
+components:
+  schemas:
+    TipoProyecto:
+      type: string
+      enum: [web, tienda, producto, otro]
+      description: 'web: Sitio web · tienda: Tienda online · producto: Producto digital · otro: Otro o aún no lo sé'
+    SolicitudEntrada:
+      type: object
+      description: |
+        Antes de validar, cada texto se limpia: se quitan caracteres de control, se normaliza a NFC
+        y se recortan los espacios de los extremos. El email se guarda en minúsculas.
+      required: [nombre, email, tipo, mensaje, privacidad]
+      properties:
+        nombre: { type: string, minLength: 2, maxLength: 80 }
+        email: { type: string, maxLength: 254, pattern: '[^\s@]+@[^\s@]+\.[^\s@]{2,}' }
+        empresa: { type: string, maxLength: 120, description: Opcional }
+        tipo: { $ref: '#/components/schemas/TipoProyecto' }
+        mensaje: { type: string, minLength: 20, maxLength: 2000 }
+        privacidad: { const: si, description: La casilla de privacidad marcada }
+        clave: { type: string, format: uuid, description: Clave de idempotencia; opcional }
+        sitio_web: { type: string, description: Campo trampa; debe llegar vacío }
+    RespuestaOk:
+      type: object
+      required: [ok, id, duplicada]
+      properties:
+        ok: { const: true }
+        id: { type: string, format: uuid }
+        duplicada: { type: boolean }
+    CodigoError:
+      type: string
+      enum: [datos_invalidos, tipo_contenido, demasiado_grande, demasiadas_peticiones, metodo_no_permitido, no_encontrado, almacen_no_disponible, error_interno]
+    RespuestaError:
+      type: object
+      required: [ok, error, mensaje]
+      properties:
+        ok: { const: false }
+        error: { $ref: '#/components/schemas/CodigoError' }
+        mensaje: { type: string, description: Qué ha pasado y cómo resolverlo }
+        campos:
+          type: object
+          description: Solo con datos_invalidos. Clave = campo; valor = cómo corregirlo.
+          additionalProperties: { type: string }
