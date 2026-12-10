@@ -1,6 +1,6 @@
 openapi: 3.1.0
 info:
-  title: Distrito Studio · API del formulario de presupuesto
+  title: Distrito Studio · API del formulario de cotización
   version: 1.0.0
   description: |
     API local del servidor `server/servidor.js`. Los tipos de origen están en `server/contrato.js`
@@ -18,7 +18,7 @@ servers:
 paths:
   /api/solicitudes:
     post:
-      summary: Recibe una solicitud de presupuesto
+      summary: Recibe una solicitud de cotización
       description: |
         Orden de comprobación: límite de envíos por IP → tipo de contenido → tamaño (32 KB) →
         lectura del formulario → campo trampa → validación → guardado idempotente.

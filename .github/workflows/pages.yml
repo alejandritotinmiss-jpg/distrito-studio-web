@@ -1,0 +1,42 @@
+# Publica la carpeta public/ en GitHub Pages como vista previa de la landing.
+# GitHub Pages solo sirve archivos: el formulario no envía solicitudes ahí
+# (la página avisa y ofrece el email). Para recibir solicitudes hace falta el
+# servidor de Node (npm start).
+name: Vista previa en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # La 404 usa rutas absolutas (/css/...) porque el servidor la sirve en
+      # cualquier ruta; en Pages la web cuelga de /<repositorio>/.
+      - name: Ajustar rutas de la 404
+        run: |
+          base="/${GITHUB_REPOSITORY#*/}/"
+          sed -i -E "s#(href|src)=\"/#\1=\"${base}#g" public/404.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - id: despliegue
+        uses: actions/deploy-pages@v4

@@ -32,7 +32,7 @@ const escaparHtml = (s) =>
  */
 export function textoAviso(s) {
   return [
-    `Nueva solicitud de presupuesto: ${TIPOS[s.tipo]}`,
+    `Nueva solicitud de cotización: ${TIPOS[s.tipo]}`,
     `Nombre: ${s.nombre}`,
     `Email: ${s.email}`,
     s.empresa ? `Empresa: ${s.empresa}` : '',
@@ -93,9 +93,9 @@ export function crearAviso({ entorno = process.env, enviar = fetch, registrar = 
               from: resend.de,
               to: resend.para.split(',').map((d) => d.trim()).filter(Boolean),
               reply_to: s.email,
-              subject: `Presupuesto · ${TIPOS[s.tipo]} · ${s.nombre}`,
+              subject: `Cotización · ${TIPOS[s.tipo]} · ${s.nombre}`,
               text: textoAviso(s),
-              html: `<h2 style="font-family:sans-serif">Nueva solicitud de presupuesto</h2>
+              html: `<h2 style="font-family:sans-serif">Nueva solicitud de cotización</h2>
 <p style="font-family:sans-serif"><b>${escaparHtml(TIPOS[s.tipo])}</b><br>${escaparHtml(s.nombre)} · <a href="mailto:${escaparHtml(s.email)}">${escaparHtml(s.email)}</a>${s.empresa ? `<br>${escaparHtml(s.empresa)}` : ''}</p>
 <p style="font-family:sans-serif;white-space:pre-wrap">${escaparHtml(s.mensaje)}</p>
 <p style="font-family:sans-serif;color:#777;font-size:12px">Id ${escaparHtml(s.id)} · responde a este email para contestar directamente.</p>`,

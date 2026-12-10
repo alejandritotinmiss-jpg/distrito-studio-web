@@ -1,7 +1,8 @@
 # Distrito Studio · web
 
-Landing page de Distrito Studio (estudio de diseño y desarrollo web) con formulario para **pedir presupuesto**. Una sola página con Inicio, Servicios, Proceso, «¿Qué necesitas?», Preguntas frecuentes y Contacto, más privacidad, aviso legal y 404. Funciona con Node.js y **sin dependencias**: no hay que instalar paquetes ni carga nada de terceros.
+Landing page de Distrito Studio (estudio de diseño y desarrollo web) con formulario para **pedir cotización**. Pensada para clientes en **Colombia** (español de Colombia, precios en pesos, normativa colombiana). Una sola página con Inicio, Servicios, Proceso, «¿Qué necesitas?», Preguntas frecuentes y Contacto, más tratamiento de datos, aviso legal y 404. Funciona con Node.js y **sin dependencias**: no hay que instalar paquetes ni carga nada de terceros.
 
+- **Ver la landing:** https://alejandritotinmiss-jpg.github.io/distrito-studio-web/ (vista previa en GitHub Pages; el formulario no envía solicitudes ahí, solo con el servidor)
 - Decisiones y sus motivos: [docs/DECISIONES.md](docs/DECISIONES.md)
 - Contrato de la API: [docs/openapi.yaml](docs/openapi.yaml)
 
@@ -37,25 +38,25 @@ Nada de esta web está inventado. Lo que depende de datos reales está preparado
 
 | Atributo | Ejemplo de formato | Qué aparece al rellenarlo |
 |---|---|---|
-| `data-email` | `hola@tudominio.es` | Email en Contacto y la opción «Abrir el mensaje en tu correo» |
-| `data-whatsapp` | `34600111222` (solo cifras, con prefijo) | Botón flotante, dato en Contacto y «Enviarlo por WhatsApp» en el selector |
-| `data-ciudad` | `Madrid` | Ciudad en Contacto y en la línea sobre el titular |
+| `data-email` | `hola@tudominio.co` | Email en Contacto y la opción «Abrir el mensaje en tu correo» |
+| `data-whatsapp` | `573001234567` (solo cifras, con el prefijo 57) | Botón flotante, dato en Contacto y «Enviarlo por WhatsApp» en el selector |
+| `data-ciudad` | `Bogotá` | Ciudad en Contacto y en la línea sobre el titular |
 | `data-instagram`, `data-linkedin` | `https://…` (dirección completa) | Enlace en el pie |
 
 ### Aviso legal: `public/aviso-legal.html`
-Cambia cada «Pendiente» (en rojo) por el dato real: nombre o razón social, NIF, domicilio y email. **La ley (LSSI) los exige antes de publicar.**
+Cambia cada «Pendiente» (en rojo) por el dato real: nombre o razón social, NIT o cédula, domicilio, teléfono y email. **El Estatuto del Consumidor (Ley 1480 de 2011) exige identificar al proveedor antes de publicar.** Usa ese mismo email para las consultas y reclamos de datos personales (Ley 1581 de 2012), que la política de `privacidad.html` remite al aviso legal.
 
 ### Proyectos reales
 Cuando haya 2 o 3 proyectos publicados y con permiso del cliente, añade una sección «Trabajo» después de «Proceso» (hay un comentario en `index.html` que indica dónde). Es lo que más confianza da a un cliente nuevo.
 
 ### Rangos de presupuesto del selector
-Las opciones «Menos de 3.000 €», etc. están en `index.html` y en `public/js/recomendador.js` con el mismo texto (una prueba comprueba que coinciden). Ajústalos a vuestras tarifas.
+Las opciones «Menos de 5 millones de pesos», etc. están en `index.html` y en `public/js/recomendador.js` con el mismo texto (una prueba comprueba que coinciden). Ajústalos a sus tarifas.
 
 ---
 
 ## 3. Aviso por email cuando llega una solicitud
 
-Cada solicitud se guarda en `data/solicitudes.jsonl`. Para que además os llegue un aviso, configura uno o los dos canales con variables de entorno (detalles en `server/aviso.js`):
+Cada solicitud se guarda en `data/solicitudes.jsonl`. Para que además les llegue un aviso, configura uno o los dos canales con variables de entorno (detalles en `server/aviso.js`):
 
 | Variable | Para qué |
 |---|---|
@@ -102,8 +103,8 @@ Otras variables: `PORT` (por defecto `3000`), `HOST` (`127.0.0.1`) y `DATA_DIR` 
 
 | Sección | Qué hay |
 |---|---|
-| Inicio | Titular, entradilla, «Pedir presupuesto» y «No sé qué necesito»; ilustración de una web en navegador y móvil |
-| Lo que incluye | Cuatro compromisos: diseño a medida, primero el móvil, rápida y accesible, tuya de verdad |
+| Inicio | Titular, entradilla, «Pedir cotización» y «No sé qué necesito»; ilustración de una web en navegador y celular |
+| Lo que incluye | Cuatro compromisos: diseño a medida, primero el celular, rápida y accesible, tuya de verdad |
 | Servicios | Sitios web, Tiendas online, Producto digital: qué incluye cada uno, esquema ilustrado y enlace que rellena el formulario |
 | Proceso | Cuatro pasos con lo que recibe el cliente en cada uno (tarjetas que se apilan al hacer scroll) |
 | Cómo trabajamos | Frase que se ilumina palabra a palabra |
@@ -143,7 +144,7 @@ Get-Content data\solicitudes.jsonl | ForEach-Object { $_ | ConvertFrom-Json } | 
 
 ## 7. Antes de publicar en un dominio real
 
-- [ ] Datos del titular en `aviso-legal.html` y revisión legal de `privacidad.html`
+- [ ] Datos del titular en `aviso-legal.html` y revisión por un abogado de `aviso-legal.html` y `privacidad.html` (Ley 1581 de 2012, Ley 1480 de 2011)
 - [ ] Email, ciudad y redes en `<body>` de `index.html`
 - [ ] Aviso por email configurado (sección 3) y probado con una solicitud real
 - [ ] Dominio: descomentar `canonical` y poner `og:image` con la dirección completa en `index.html`; añadir `Sitemap:` en `robots.txt`

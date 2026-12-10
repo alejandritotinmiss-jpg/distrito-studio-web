@@ -103,7 +103,7 @@ describe('contenido profesional: nada inventado ni de relleno', () => {
 
   test('el aviso legal marca como pendiente cada dato del titular que falta', async () => {
     const aviso = await readFile(path.join(PUBLICA, 'aviso-legal.html'), 'utf8');
-    for (const dato of ['Nombre o razón social', 'NIF', 'Domicilio', 'Email de contacto']) assert.match(aviso, new RegExp(`<dt>${dato}</dt>`), dato);
+    for (const dato of ['Nombre o razón social', 'NIT o cédula', 'Domicilio', 'Teléfono', 'Email de contacto']) assert.match(aviso, new RegExp(`<dt>${dato}</dt>`), dato);
     assert.match(limpio, /href="aviso-legal\.html"/);
     assert.match(limpio, /href="privacidad\.html"/);
   });
@@ -123,7 +123,7 @@ describe('contenido profesional: nada inventado ni de relleno', () => {
 
 describe('metadatos y accesibilidad básica', () => {
   test('idioma, título, descripción y Open Graph', () => {
-    assert.match(limpio, /<html lang="es">/);
+    assert.match(limpio, /<html lang="es-CO">/);
     assert.match(limpio, /<title>[^<]*Distrito Studio[^<]*<\/title>/);
     for (const m of ['name="description"', 'property="og:title"', 'property="og:description"', 'property="og:image"', 'name="viewport"'])
       assert.match(limpio, new RegExp(`<meta ${m} content="[^"]+"`), m);
