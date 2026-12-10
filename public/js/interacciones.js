@@ -499,6 +499,13 @@
             avisar('Tu solicitud de presupuesto ha llegado. Te contestamos por email.', 'ok');
             return;
           }
+          // Alojada sin servidor (p. ej. la vista previa en GitHub Pages): no existe la API
+          if (!d && (r.res.status === 404 || r.res.status === 405)) {
+            avisar('Esta es una versión de vista previa y el formulario no envía solicitudes desde aquí.' +
+              (correoEstudio ? ' Puedes mandarnos el mismo mensaje por email:' : ''), 'error');
+            if (correoEstudio) { correo.href = enlaceCorreo(); correo.hidden = false; }
+            return;
+          }
           if (d && d.campos) {
             var primero = null;
             Object.keys(d.campos).forEach(function (n) { marcarCampo(form, n, true, d.campos[n]); primero = primero || n; });

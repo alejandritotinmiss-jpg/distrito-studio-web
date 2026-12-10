@@ -2,6 +2,7 @@
 
 Landing page de Distrito Studio (estudio de diseño y desarrollo web) con formulario para **pedir presupuesto**. Una sola página con Inicio, Servicios, Proceso, «¿Qué necesitas?», Preguntas frecuentes y Contacto, más privacidad, aviso legal y 404. Funciona con Node.js y **sin dependencias**: no hay que instalar paquetes ni carga nada de terceros.
 
+- **Ver la landing:** https://alejandritotinmiss-jpg.github.io/distrito-studio-web/ (vista previa en GitHub Pages; el formulario no envía solicitudes ahí, solo con el servidor)
 - Decisiones y sus motivos: [docs/DECISIONES.md](docs/DECISIONES.md)
 - Contrato de la API: [docs/openapi.yaml](docs/openapi.yaml)
 
