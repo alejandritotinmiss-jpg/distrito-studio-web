@@ -1,7 +1,7 @@
 // @ts-check
 /**
  * Servidor local de Distrito Studio: sirve la web (carpeta public/) y recibe el formulario
- * de presupuesto en POST /api/solicitudes. Sin dependencias: solo Node.js 22 o superior.
+ * de cotización en POST /api/solicitudes. Sin dependencias: solo Node.js 22 o superior.
  *
  *   npm start            → http://127.0.0.1:3000
  *   PORT=8080 npm start  → otro puerto
@@ -79,7 +79,7 @@ const escaparHtml = (s) =>
  */
 function paginaRespuesta(titulo, lineas) {
   return `<!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escaparHtml(titulo)} · Distrito Studio</title>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>body{font:17px/1.6 system-ui,sans-serif;max-width:40rem;margin:4rem auto;padding:0 1.5rem;color:#f4f2f8;background:#0a0a0a}h1{font-size:2.25rem;line-height:1.1;letter-spacing:-.03em}a{color:#b08cff;font-weight:600}</style>
@@ -266,7 +266,7 @@ export async function crearServidor(opciones = {}) {
   function responderExito(req, res, estado, cuerpo) {
     if (quiereHtml(req)) {
       res.writeHead(estado, { ...cabeceras, 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
-      res.end(paginaRespuesta('Solicitud recibida', ['Tu solicitud de presupuesto ha llegado. Te contestamos por email.']));
+      res.end(paginaRespuesta('Solicitud recibida', ['Tu solicitud de cotización ha llegado. Te contestamos por email.']));
       return;
     }
     responderJson(req, res, estado, cuerpo);

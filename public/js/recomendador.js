@@ -19,12 +19,12 @@
       medio: { texto: 'En uno a tres meses' },
       abierto: { texto: 'No tengo fecha cerrada' }
     },
-    // Rangos orientativos: ajustadlos a las tarifas del estudio (con el mismo texto en index.html).
+    // Rangos orientativos en pesos colombianos: ajústenlos a las tarifas del estudio (con el mismo texto en index.html).
     presupuesto: {
-      bajo: { texto: 'Menos de 3.000 €' },
-      medio: { texto: 'Entre 3.000 y 10.000 €' },
-      alto: { texto: 'Más de 10.000 €' },
-      orientar: { texto: 'No lo sé, orientadme' }
+      bajo: { texto: 'Menos de 5 millones de pesos' },
+      medio: { texto: 'Entre 5 y 20 millones de pesos' },
+      alto: { texto: 'Más de 20 millones de pesos' },
+      orientar: { texto: 'No lo sé, oriéntenme' }
     }
   };
 
@@ -32,7 +32,7 @@
   var SERVICIOS = {
     web: {
       titulo: 'Sitio web',
-      motivo: 'Para que te encuentren y te escriban, lo primero es una web de empresa clara, que se lea bien en el móvil y con un formulario que te llegue.',
+      motivo: 'Para que te encuentren y te escriban, lo primero es una web de empresa clara, que se lea bien en el celular y con un formulario que te llegue.',
       noNecesitas: 'Ni una tienda online ni una app a medida. Si más adelante quieres vender por internet, la tienda se monta sobre esta misma web.'
     },
     tienda: {
@@ -59,7 +59,7 @@
   };
 
   function notaPresupuesto(servicio, presupuesto) {
-    if (presupuesto === 'orientar') return 'Te mandamos el presupuesto por escrito con las opciones, para que decidas con números delante.';
+    if (presupuesto === 'orientar') return 'Te mandamos la cotización por escrito con las opciones, para que decidas con números delante.';
     if (presupuesto === 'bajo' && servicio === 'producto') return 'Una aplicación a medida con ese presupuesto suele quedarse corta: te diremos qué parte merece la pena hacer primero.';
     if (presupuesto === 'bajo') return 'Con ese presupuesto nos centramos en lo que más te ayude a vender o a que te contacten.';
     return null;
@@ -77,7 +77,7 @@
       'Plazo: ' + OPCIONES.plazo[r.plazo].texto + '.',
       'Presupuesto aproximado: ' + OPCIONES.presupuesto[r.presupuesto].texto + '.',
       '',
-      'Os cuento un poco más: '
+      'Les cuento un poco más: '
     ].join('\n');
   }
 

@@ -457,7 +457,7 @@
       var cuerpo = 'Nombre: ' + limpiarTexto(f.nombre.value) + '\n' +
         (limpiarTexto(f.empresa.value) ? 'Empresa: ' + limpiarTexto(f.empresa.value) + '\n' : '') +
         'Tipo de proyecto: ' + tipo + '\n\n' + limpiarTexto(f.mensaje.value, true);
-      return 'mailto:' + correoEstudio + '?subject=' + encodeURIComponent('Presupuesto: ' + tipo) + '&body=' + encodeURIComponent(cuerpo);
+      return 'mailto:' + correoEstudio + '?subject=' + encodeURIComponent('Cotización: ' + tipo) + '&body=' + encodeURIComponent(cuerpo);
     }
 
     form.addEventListener('submit', function (e) {
@@ -496,7 +496,7 @@
             form.reset();
             Object.keys(REGLAS).forEach(function (n) { marcarCampo(form, n, false); });
             nuevaClave();
-            avisar('Tu solicitud de presupuesto ha llegado. Te contestamos por email.', 'ok');
+            avisar('Tu solicitud de cotización ha llegado. Te contestamos por email.', 'ok');
             return;
           }
           // Alojada sin servidor (p. ej. la vista previa en GitHub Pages): no existe la API

@@ -49,7 +49,7 @@ describe('aviso de solicitudes nuevas', () => {
     assert.deepEqual(await aviso.avisar(solicitud), { webhook: true });
     assert.equal(f.llamadas[0].url, 'https://hooks.example/abc');
     const cuerpo = JSON.parse(String(f.llamadas[0].init.body));
-    assert.match(cuerpo.text, /Nueva solicitud de presupuesto: Tienda online/);
+    assert.match(cuerpo.text, /Nueva solicitud de cotización: Tienda online/);
     assert.equal(cuerpo.solicitud.id, solicitud.id);
   });
 

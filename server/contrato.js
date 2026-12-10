@@ -18,7 +18,7 @@
  * @property {string} empresa     Cadena vacía si no se indica.
  * @property {TipoProyecto} tipo
  * @property {string} mensaje
- * @property {true} privacidad    Consentimiento explícito (RGPD art. 6.1.a / 7).
+ * @property {true} privacidad    Autorización previa, expresa e informada (Ley 1581 de 2012, art. 9).
  */
 
 /**
@@ -81,11 +81,11 @@ export const CAMPO_TRAMPA = 'sitio_web';
 /** Mensajes de error por campo: dicen qué pasa y qué escribir. El HTML usa los mismos textos. */
 export const MENSAJES = Object.freeze({
   nombre: `Escribe tu nombre (entre ${LIMITES.nombre.min} y ${LIMITES.nombre.max} caracteres).`,
-  email: 'Escribe un email con @ y dominio, como nombre@empresa.es.',
+  email: 'Escribe un email con @ y dominio, como nombre@empresa.com.co.',
   empresa: `El nombre de la empresa no puede pasar de ${LIMITES.empresa.max} caracteres.`,
   tipo: 'Elige qué tipo de proyecto tienes en mente.',
   mensaje: `Cuéntanos el proyecto en ${LIMITES.mensaje.min} caracteres o más (máximo ${LIMITES.mensaje.max}).`,
-  privacidad: 'Marca la casilla para que podamos guardar tus datos y responderte.',
+  privacidad: 'Marca la casilla para autorizar el tratamiento de tus datos y poder responderte.',
 });
 
 /**
