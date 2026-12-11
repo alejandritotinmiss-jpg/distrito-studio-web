@@ -94,7 +94,14 @@ Otras variables: `PORT` (por defecto `3000`), `HOST` (`127.0.0.1`) y `DATA_DIR` 
 │  ├─ js/interacciones.js titular, servicios, selector, datos de contacto y envío del formulario
 │  ├─ fonts/              Geist y Geist Mono (woff2, licencia OFL)
 │  ├─ img/logo-blanco.png, favicon.svg, share.png (imagen para compartir, 1440×900)
-├─ test/                  contrato, servidor, aviso y página
+├─ iniciar-catalogos.cmd  doble clic: abre la app de catálogos (sección 9)
+├─ catalogos/             app de catálogos con asistente (no depende de la landing salvo fuentes e icono)
+│  ├─ index.html, css/app.css
+│  ├─ js/asistente.js     entiende las órdenes del chat (sin DOM; se prueba en Node)
+│  ├─ js/lienzo.js        dibuja el catálogo; lo usan la app y la página exportada
+│  ├─ js/almacen.js       catálogos e imágenes en IndexedDB
+│  └─ js/app.js           interfaz, editor de fichas, chat, exportar e importar
+├─ test/                  contrato, servidor, aviso, página y asistente de catálogos
 ├─ docs/                  decisiones, contrato OpenAPI, logo original e icono del acceso directo
 └─ data/                  solicitudes recibidas (se crea sola; fuera de git)
 ```
@@ -163,3 +170,13 @@ Get-Content data\solicitudes.jsonl | ForEach-Object { $_ | ConvertFrom-Json } | 
 | Borrar de `data/solicitudes.jsonl` lo que supere el plazo de la política de privacidad | cada mes |
 | Copia de seguridad de `data/` | cada semana |
 | `npm test` y una prueba manual del formulario | tras cada cambio |
+
+## 9. App de catálogos
+
+Herramienta aparte de la landing para **crear catálogos de lo que sea** (productos, menú, portafolio, inmuebles, colecciones…) con un **asistente en el chat** que coloca las imágenes donde le digas. No necesita servidor, internet ni instalar nada.
+
+- **Abrirla:** doble clic en `iniciar-catalogos.cmd` (o abre `catalogos/index.html` en Chrome o Edge).
+- **Imágenes:** cualquier formato (JPG, PNG, WebP, GIF, SVG, AVIF, HEIC, TIFF…) y cualquier tamaño, sin recomprimir. Entran adjuntándolas con el clip, arrastrándolas (al chat, a una ficha, a la cabecera para la portada o al fondo para crear fichas), pegándolas con Ctrl+V o pegando un enlace. Si un sitio no deja copiar la imagen, se guarda el enlace y se muestra desde allí. HEIC solo se ve en Safari; en otros navegadores se conserva el archivo y se avisa.
+- **Asistente:** entiende español natural, por ejemplo «crea un catálogo de zapatos y luego agrega Tenis blancos a 120.000», «ponlas en las botas», «una ficha por cada foto», «colócalas según el nombre», «úsala de portada», «cambia el precio de las botas a 250 mil», «sube los precios 10 %», «ponlo en lista», «fondo oscuro», «descárgalo en PDF». Si no está claro a qué ficha te refieres, pregunta con botones. Todo se puede deshacer («deshaz» o Ctrl+Z). Funciona en el navegador, sin enviar nada a ningún servicio.
+- **Guardado:** automático en el navegador (IndexedDB). Es local a ese navegador y ese equipo: para pasarlo a otro, **Compartir → Copia de seguridad** y luego **Importar copia**. Borrar los datos del navegador borra los catálogos.
+- **Compartir:** PDF (ventana de impresión → «Guardar como PDF», sale solo el catálogo) o **página web .html** de un solo archivo con las imágenes dentro y galería al tocar cada ficha.
