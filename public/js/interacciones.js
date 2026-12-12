@@ -489,6 +489,7 @@
     var estado = form.querySelector('[data-estado]');
     var boton = form.querySelector('[data-enviar]');
     var correo = form.querySelector('[data-correo]');
+    var porWhatsApp = form.querySelector('[data-whatsapp-formulario]');
     var textoBoton = boton.innerHTML;
     var enviando = false;
     // Destino de respaldo cuando no hay servidor propio (GitHub Pages o la página abierta como archivo):
@@ -544,7 +545,28 @@
       nuevaClave();
       avisar('Tu solicitud de cotización ha llegado. Te contestamos por email.', 'ok');
     }
+    // Mensaje de WhatsApp con la solicitud completa, listo para que el cliente solo pulse «Enviar»
+    function textoWhatsApp() {
+      var tipo = f.tipo.options[f.tipo.selectedIndex] ? f.tipo.options[f.tipo.selectedIndex].text : '';
+      var empresa = limpiarTexto(f.empresa.value);
+      return 'Hola, quiero pedir una cotización.\n\n' +
+        'Nombre: ' + limpiarTexto(f.nombre.value) + '\n' +
+        (empresa ? 'Empresa: ' + empresa + '\n' : '') +
+        'Email: ' + limpiarTexto(f.email.value) + '\n' +
+        'Tipo de proyecto: ' + tipo + '\n\n' +
+        limpiarTexto(f.mensaje.value, true);
+    }
+    // Sin servidor ni servicio de email: con número de WhatsApp, la solicitud se envía por ahí;
+    // si no, se avisa de que es una vista previa y se ofrece el email del estudio (si lo hay)
     function sinDestino(texto) {
+      if (numeroWhatsApp && porWhatsApp) {
+        porWhatsApp.href = enlaceWhatsApp(textoWhatsApp());
+        porWhatsApp.hidden = false;
+        boton.hidden = true;
+        avisar('Tu solicitud está lista. Pulsa «Enviar por WhatsApp»: se abre el chat con el mensaje ya escrito y solo tienes que enviarlo.', '');
+        porWhatsApp.focus();
+        return;
+      }
       avisar(texto + (correoEstudio ? ' Puedes mandarnos el mismo mensaje por email:' : ''), 'error');
       if (correoEstudio) { correo.href = enlaceCorreo(); correo.hidden = false; }
     }
@@ -590,10 +612,21 @@
         });
     }
 
+    // Si el cliente cambia algo después de preparar el WhatsApp, vuelve el botón normal: el mensaje se rehace al enviar
+    function rehacerWhatsApp() {
+      if (!porWhatsApp || porWhatsApp.hidden) return;
+      porWhatsApp.hidden = true;
+      boton.hidden = false;
+      avisar('', '');
+    }
+    form.addEventListener('input', rehacerWhatsApp);
+    form.addEventListener('change', rehacerWhatsApp);
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (enviando) return;
       correo.hidden = true;
+      if (porWhatsApp) porWhatsApp.hidden = true;
       var mal = validar();
       if (mal.length) {
         avisar(mal.length === 1 ? 'Hay 1 campo por corregir. Está marcado debajo.' : 'Hay ' + mal.length + ' campos por corregir. Están marcados debajo de cada uno.', 'error');

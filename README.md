@@ -141,9 +141,13 @@ Leer las solicitudes (la fecha `recibidaEn` está en UTC):
 Get-Content data\solicitudes.jsonl | ForEach-Object { $_ | ConvertFrom-Json } | Format-Table recibidaEn, nombre, email, tipo
 ```
 
-### Sin servidor (GitHub Pages): solicitudes por email
+### Sin servidor (GitHub Pages): solicitudes por WhatsApp o por email
 
-GitHub Pages solo sirve archivos y no puede recibir el formulario. Para esos casos, la página manda la solicitud a un servicio que la reenvía por email. Se configura en `public/index.html`, en `<body data-destino-formulario="">`:
+GitHub Pages solo sirve archivos y no puede recibir el formulario. Hay dos formas de que las solicitudes te lleguen igual; si están las dos, se usa el email.
+
+**Por WhatsApp (lo más sencillo):** basta con rellenar `data-whatsapp` en `<body>` (solo cifras, con el 57: `573001234567`). Al enviar el formulario, el cliente ve el botón «Enviar por WhatsApp», que abre el chat con tu número y la solicitud ya escrita (nombre, empresa, email, tipo de proyecto y mensaje); solo tiene que pulsar enviar. WhatsApp no permite que una web mande mensajes por su cuenta, así que el último toque lo da el cliente.
+
+**Por email:** la página manda la solicitud a un servicio que te la reenvía por email. Se configura en `public/index.html`, en `<body data-destino-formulario="">`:
 
 1. Escribe `https://formsubmit.co/ajax/TU_EMAIL` (por ejemplo `https://formsubmit.co/ajax/hola@tudominio.co`) y publica.
 2. Envía una solicitud de prueba desde la web publicada. [FormSubmit](https://formsubmit.co) te manda un correo **«Confirm your email»**: ábrelo y pulsa el botón de activar. Desde ese momento, cada solicitud te llega a ese email, con el del cliente como «Responder a».
@@ -151,7 +155,7 @@ GitHub Pages solo sirve archivos y no puede recibir el formulario. Para esos cas
 
 También vale [Formspree](https://formspree.io) (pide crear cuenta): pon la dirección del formulario que te dé, `https://formspree.io/f/…`.
 
-Con el servidor propio en marcha no cambia nada: el formulario usa `/api/solicitudes` y solo recurre al servicio externo cuando esa API no existe. Vacío, la página publicada sin servidor dice que es una vista previa y ofrece el email del estudio, si está relleno.
+Con el servidor propio en marcha no cambia nada: el formulario usa `/api/solicitudes` y solo recurre al servicio externo cuando esa API no existe. Sin email ni WhatsApp, la página publicada sin servidor dice que es una vista previa y ofrece el email del estudio, si está relleno.
 
 ---
 
