@@ -120,7 +120,6 @@ h2 { font: 650 clamp(2.25rem, 1.2rem + 4vw, 4.25rem)/1 var(--letra-titular); let
 .cabecera--menu .cabecera__logo img { height: 24px; }
 .cabecera--menu .cabecera__nav { grid-column: auto; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; justify-content: flex-start; flex-wrap: nowrap; gap: 0;
   padding: 0.25rem var(--margen) 1.5rem; background: var(--papel); border-bottom: 1px solid var(--linea); box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6); }
-.cabecera--menu .cabecera__nav:not([hidden]) { animation: aparece 0.25s var(--curva) both; }
 .cabecera--menu .cabecera__nav .enlace { padding-block: 0.95rem; font-size: 1.25rem; font-weight: 600; border-bottom: 1px solid var(--linea); }
 .cabecera--menu .cabecera__nav .enlace::after { display: none; }
 .cabecera--menu .destacado { align-self: flex-start; min-height: 44px; margin-block: 1.25rem 0; font-size: 1.05rem; }
