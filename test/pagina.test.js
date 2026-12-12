@@ -93,8 +93,9 @@ describe('contenido profesional: nada inventado ni de relleno', () => {
     }
   });
 
-  test('los datos de contacto salen de <body data-*>: vacíos, todo lo que depende de ellos está oculto', () => {
-    assert.match(limpio, /<body data-email="" data-whatsapp="" data-ciudad="" data-instagram="" data-linkedin="" data-nit="" data-destino-formulario="">/);
+  test('los datos de contacto salen de <body data-*>: en el HTML, todo lo que depende de ellos está oculto', () => {
+    // El WhatsApp, si está, son solo cifras con prefijo; el resto sigue vacío hasta tener el dato real
+    assert.match(limpio, /<body data-email="" data-whatsapp="(?:\d{8,15})?" data-ciudad="" data-instagram="" data-linkedin="" data-nit="" data-destino-formulario="">/);
     const piezas = [...limpio.matchAll(/<[a-z]+\b[^>]*\bdata-(?:whatsapp-(?:enlace|dato|resultado)|dato|datos|red|ciudad-texto)\b[^>]*>/g)].map((m) => m[0]);
     assert.ok(piezas.length >= 9);
     for (const p of piezas) assert.match(p, /\bhidden\b/, p);
