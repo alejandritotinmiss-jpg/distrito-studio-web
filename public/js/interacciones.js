@@ -491,6 +491,10 @@
     var correo = form.querySelector('[data-correo]');
     var textoBoton = boton.innerHTML;
     var enviando = false;
+    // Destino de respaldo cuando no hay servidor propio (GitHub Pages o la página abierta como archivo):
+    // un servicio que reenvía formularios por email, en <body data-destino-formulario="https://…">.
+    var externo = (document.body.getAttribute('data-destino-formulario') || '').trim();
+    if (!/^https:\/\/[^\s"<>]+$/.test(externo)) externo = '';
 
     function nuevaClave() { clave.value = uuid(); }
     function avisar(texto, tipo) { estado.textContent = texto; estado.setAttribute('data-tipo', tipo || ''); }
@@ -521,6 +525,71 @@
       return 'mailto:' + correoEstudio + '?subject=' + encodeURIComponent('Cotización: ' + tipo) + '&body=' + encodeURIComponent(cuerpo);
     }
 
+    function empezar() {
+      enviando = true;
+      boton.disabled = true;
+      boton.textContent = 'Enviando…';
+      form.setAttribute('aria-busy', 'true');
+      avisar('', '');
+    }
+    function terminar() {
+      enviando = false;
+      boton.disabled = false;
+      boton.innerHTML = textoBoton;
+      form.removeAttribute('aria-busy');
+    }
+    function exito() {
+      form.reset();
+      Object.keys(REGLAS).forEach(function (n) { marcarCampo(form, n, false); });
+      nuevaClave();
+      avisar('Tu solicitud de cotización ha llegado. Te contestamos por email.', 'ok');
+    }
+    function sinDestino(texto) {
+      avisar(texto + (correoEstudio ? ' Puedes mandarnos el mismo mensaje por email:' : ''), 'error');
+      if (correoEstudio) { correo.href = enlaceCorreo(); correo.hidden = false; }
+    }
+    // fetch con límite de 15 s; devuelve la respuesta y su JSON (o null si no es JSON)
+    function conLimite(url, opciones) {
+      var control = window.AbortController ? new AbortController() : null;
+      var limite = control ? window.setTimeout(function () { control.abort(); }, 15000) : null;
+      opciones.signal = control ? control.signal : undefined;
+      function soltar() { if (limite) window.clearTimeout(limite); }
+      return fetch(url, opciones)
+        .then(function (res) {
+          return res.json().catch(function () { return null; }).then(function (datos) { soltar(); return { res: res, datos: datos }; });
+        }, function (error) { soltar(); throw error; });
+    }
+
+    // Envío al servicio externo: JSON con los mismos campos y las claves que entienden FormSubmit y Formspree
+    function enviarExterno() {
+      // Un bot que rellenó el campo trampa ve la misma respuesta que una persona, pero no se envía nada
+      if (f.sitio_web && f.sitio_web.value) { exito(); return Promise.resolve(); }
+      var tipo = f.tipo.options[f.tipo.selectedIndex] ? f.tipo.options[f.tipo.selectedIndex].text : '';
+      var nombre = limpiarTexto(f.nombre.value);
+      var email = limpiarTexto(f.email.value);
+      var datos = {
+        nombre: nombre,
+        email: email,
+        empresa: limpiarTexto(f.empresa.value) || '—',
+        tipo: tipo,
+        mensaje: limpiarTexto(f.mensaje.value, true),
+        autoriza_datos: 'Sí, según la política de tratamiento de datos',
+        _subject: 'Cotización: ' + tipo + ' · ' + nombre,
+        _replyto: email,
+        _template: 'table',
+        _captcha: 'false'
+      };
+      return conLimite(externo, { method: 'POST', body: JSON.stringify(datos), headers: { 'Content-Type': 'application/json', Accept: 'application/json' } })
+        .then(function (r) {
+          var d = r.datos;
+          // FormSubmit responde {success: "true"} y Formspree {ok: true}: cualquier 2xx sin "success: false" vale
+          var fallo = d && (d.success === false || d.success === 'false');
+          if (r.res.ok && !fallo) { exito(); return; }
+          avisar('No hemos podido enviar tu solicitud. Inténtalo de nuevo en un minuto: lo que escribiste sigue aquí.', 'error');
+          if (correoEstudio) { correo.href = enlaceCorreo(); correo.hidden = false; }
+        });
+    }
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (enviando) return;
@@ -531,40 +600,26 @@
         f[mal[0]].focus();
         return;
       }
-      // Abierta como archivo (sin servidor) no hay a dónde enviar: se ofrece el correo
+      var errorConexion = function () {
+        avisar('No hemos podido conectar con el servidor. Revisa tu conexión y vuelve a enviarlo: lo que escribiste sigue aquí y no se duplicará.', 'error');
+      };
+
+      // Abierta como archivo no hay servidor: va directo al servicio externo, si lo hay; si no, se ofrece el correo
       if (location.protocol === 'file:') {
-        avisar('Estás viendo la página como archivo, sin servidor, así que el formulario no puede enviarse desde aquí. ' +
-          (correoEstudio ? 'Abre el mensaje en tu correo o arranca' : 'Arranca') + ' el servidor (npm start) y entra en http://127.0.0.1:3000/.', 'error');
-        if (correoEstudio) { correo.href = enlaceCorreo(); correo.hidden = false; }
+        if (externo) { empezar(); enviarExterno().catch(errorConexion).then(terminar); return; }
+        sinDestino('Estás viendo la página como archivo, sin servidor, así que el formulario no puede enviarse desde aquí. Arranca el servidor (npm start) y entra en http://127.0.0.1:3000/.');
         return;
       }
 
-      enviando = true;
-      boton.disabled = true;
-      boton.textContent = 'Enviando…';
-      form.setAttribute('aria-busy', 'true');
-      avisar('', '');
-      var control = window.AbortController ? new AbortController() : null;
-      var limite = control ? window.setTimeout(function () { control.abort(); }, 15000) : null;
-
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: control ? control.signal : undefined })
-        .then(function (res) {
-          return res.json().catch(function () { return null; }).then(function (datos) { return { res: res, datos: datos }; });
-        })
+      empezar();
+      conLimite(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
         .then(function (r) {
           var d = r.datos;
-          if (r.res.ok && d && d.ok) {
-            form.reset();
-            Object.keys(REGLAS).forEach(function (n) { marcarCampo(form, n, false); });
-            nuevaClave();
-            avisar('Tu solicitud de cotización ha llegado. Te contestamos por email.', 'ok');
-            return;
-          }
-          // Alojada sin servidor (p. ej. la vista previa en GitHub Pages): no existe la API
+          if (r.res.ok && d && d.ok) { exito(); return; }
+          // Alojada sin servidor (p. ej. GitHub Pages): no existe la API → servicio externo o, si no hay, el email
           if (!d && (r.res.status === 404 || r.res.status === 405)) {
-            avisar('Esta es una versión de vista previa y el formulario no envía solicitudes desde aquí.' +
-              (correoEstudio ? ' Puedes mandarnos el mismo mensaje por email:' : ''), 'error');
-            if (correoEstudio) { correo.href = enlaceCorreo(); correo.hidden = false; }
+            if (externo) return enviarExterno();
+            sinDestino('Esta es una versión de vista previa y el formulario no envía solicitudes desde aquí.');
             return;
           }
           if (d && d.campos) {
@@ -574,16 +629,8 @@
           }
           avisar((d && d.mensaje) || 'Algo ha fallado en el servidor. Inténtalo de nuevo en un minuto: lo que escribiste sigue aquí.', 'error');
         })
-        .catch(function () {
-          avisar('No hemos podido conectar con el servidor. Revisa tu conexión y vuelve a enviarlo: lo que escribiste sigue aquí y no se duplicará.', 'error');
-        })
-        .then(function () {
-          if (limite) window.clearTimeout(limite);
-          enviando = false;
-          boton.disabled = false;
-          boton.innerHTML = textoBoton;
-          form.removeAttribute('aria-busy');
-        });
+        .catch(errorConexion)
+        .then(terminar);
     });
 
     nuevaClave();

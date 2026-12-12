@@ -141,6 +141,18 @@ Leer las solicitudes (la fecha `recibidaEn` está en UTC):
 Get-Content data\solicitudes.jsonl | ForEach-Object { $_ | ConvertFrom-Json } | Format-Table recibidaEn, nombre, email, tipo
 ```
 
+### Sin servidor (GitHub Pages): solicitudes por email
+
+GitHub Pages solo sirve archivos y no puede recibir el formulario. Para esos casos, la página manda la solicitud a un servicio que la reenvía por email. Se configura en `public/index.html`, en `<body data-destino-formulario="">`:
+
+1. Escribe `https://formsubmit.co/ajax/TU_EMAIL` (por ejemplo `https://formsubmit.co/ajax/hola@tudominio.co`) y publica.
+2. Envía una solicitud de prueba desde la web publicada. [FormSubmit](https://formsubmit.co) te manda un correo **«Confirm your email»**: ábrelo y pulsa el botón de activar. Desde ese momento, cada solicitud te llega a ese email, con el del cliente como «Responder a».
+3. Opcional: en el correo de activación FormSubmit da un alias aleatorio; si cambias tu email por ese alias en la dirección, tu correo no queda visible en el código de la página.
+
+También vale [Formspree](https://formspree.io) (pide crear cuenta): pon la dirección del formulario que te dé, `https://formspree.io/f/…`.
+
+Con el servidor propio en marcha no cambia nada: el formulario usa `/api/solicitudes` y solo recurre al servicio externo cuando esa API no existe. Vacío, la página publicada sin servidor dice que es una vista previa y ofrece el email del estudio, si está relleno.
+
 ---
 
 ## 6. Estilo
