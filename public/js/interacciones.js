@@ -232,26 +232,87 @@
     var cuerpo = document.body;
     var email = (cuerpo.getAttribute('data-email') || '').trim();
     var ciudad = (cuerpo.getAttribute('data-ciudad') || '').trim();
-    var datos = document.querySelector('[data-datos]');
+    var nit = (cuerpo.getAttribute('data-nit') || '').trim();
+    // Hay un bloque de datos en Contacto y otro en el pie: se muestran los dos en cuanto haya un dato
+    function mostrarDatos() { todos('[data-datos]').forEach(function (el) { el.hidden = false; }); }
     if (PATRON_EMAIL.test(email)) {
       correoEstudio = email;
-      var enlace = document.querySelector('[data-contacto-email]');
-      if (enlace) { enlace.href = 'mailto:' + email; enlace.textContent = email; }
+      todos('[data-contacto-email]').forEach(function (a) { a.href = 'mailto:' + email; a.textContent = email; });
       todos('[data-dato="email"]').forEach(function (el) { el.hidden = false; });
-      if (datos) datos.hidden = false;
+      mostrarDatos();
     }
     if (ciudad) {
-      var dd = document.querySelector('[data-contacto-ciudad]');
-      if (dd) dd.textContent = ciudad;
+      todos('[data-contacto-ciudad]').forEach(function (dd) { dd.textContent = ciudad; });
       todos('[data-dato="ciudad"]').forEach(function (el) { el.hidden = false; });
       todos('[data-ciudad-texto]').forEach(function (el) { el.textContent = ' · ' + ciudad; el.hidden = false; });
-      if (datos) datos.hidden = false;
+      mostrarDatos();
     }
-    if (numeroWhatsApp && datos) datos.hidden = false;
+    if (numeroWhatsApp) mostrarDatos();
+    if (/^[0-9][0-9. -]{4,18}$/.test(nit)) {
+      todos('[data-nit-texto]').forEach(function (el) { el.textContent = ' · NIT ' + nit; el.hidden = false; });
+    }
     todos('[data-red]').forEach(function (a) {
       var url = (cuerpo.getAttribute('data-' + a.getAttribute('data-red')) || '').trim();
       if (/^https:\/\/[^\s"<>]+$/.test(url)) { a.href = url; a.hidden = false; }
     });
+  }
+
+  /* ---------- Precio orientativo: <p data-desde="3500000"> muestra "Desde $3.500.000"; vacío, no cambia ---------- */
+  function precios() {
+    todos('[data-desde]').forEach(function (p) {
+      var cifras = (p.getAttribute('data-desde') || '').replace(/\D/g, '');
+      if (!cifras) return;
+      var valor = Number(cifras).toLocaleString('es-CO', { maximumFractionDigits: 0 });
+      p.textContent = 'Desde $' + valor + ' COP · cotización cerrada por escrito';
+    });
+  }
+
+  /* ---------- Cabecera: menú desplegable por debajo de 1200 px y su alto para los anclajes ---------- */
+  function cabecera() {
+    var cab = document.querySelector('[data-cabecera]');
+    if (!cab) return;
+    var boton = cab.querySelector('[data-menu]');
+    var nav = document.getElementById(boton ? boton.getAttribute('aria-controls') : '');
+    var compacta = consulta('(max-width: 1199px)');
+
+    // Los anclajes (#servicios…) se paran justo debajo de la cabecera fija, mida lo que mida
+    function medir() { html.style.setProperty('--alto-cabecera', cab.offsetHeight + 'px'); }
+
+    function cerrar(enfocar) {
+      if (!boton || boton.getAttribute('aria-expanded') !== 'true') return;
+      boton.setAttribute('aria-expanded', 'false');
+      cab.classList.remove('menu-abierto');
+      if (compacta.matches) nav.hidden = true;
+      if (enfocar) boton.focus();
+    }
+    function abrir() {
+      nav.hidden = false;
+      boton.setAttribute('aria-expanded', 'true');
+      cab.classList.add('menu-abierto');
+    }
+    function aplicar() {
+      if (boton && nav) {
+        cab.classList.toggle('cabecera--menu', compacta.matches);
+        boton.hidden = !compacta.matches;
+        boton.setAttribute('aria-expanded', 'false');
+        cab.classList.remove('menu-abierto');
+        nav.hidden = compacta.matches;
+      }
+      medir();
+    }
+
+    if (boton && nav) {
+      boton.addEventListener('click', function () {
+        if (boton.getAttribute('aria-expanded') === 'true') cerrar(false); else abrir();
+      });
+      nav.addEventListener('click', function (e) { if (e.target.closest('a')) cerrar(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(true); });
+      document.addEventListener('click', function (e) { if (!cab.contains(e.target)) cerrar(false); });
+      alCambiar(compacta, aplicar);
+    }
+    aplicar();
+    window.addEventListener('resize', medir);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(medir);
   }
 
   /* ---------- Párrafo que se ilumina palabra a palabra al hacer scroll (solo opacidad, por clases) ---------- */
@@ -528,6 +589,8 @@
     nuevaClave();
   }
 
+  seguro('cabecera', cabecera);
+  seguro('precios', precios);
   seguro('revelar', revelar);
   seguro('titular', titular);
   seguro('servicios', servicios);
