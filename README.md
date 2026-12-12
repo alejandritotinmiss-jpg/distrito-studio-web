@@ -33,21 +33,28 @@ Nada de esta web está inventado. Lo que depende de datos reales está preparado
 ### Contacto y redes: `public/index.html`, etiqueta `<body>`
 
 ```html
-<body data-email="" data-whatsapp="" data-ciudad="" data-instagram="" data-linkedin="">
+<body data-email="" data-whatsapp="" data-ciudad="" data-instagram="" data-linkedin="" data-nit="">
 ```
 
 | Atributo | Ejemplo de formato | Qué aparece al rellenarlo |
 |---|---|---|
-| `data-email` | `hola@tudominio.co` | Email en Contacto y la opción «Abrir el mensaje en tu correo» |
-| `data-whatsapp` | `573001234567` (solo cifras, con el prefijo 57) | Botón flotante, dato en Contacto y «Enviarlo por WhatsApp» en el selector |
-| `data-ciudad` | `Bogotá` | Ciudad en Contacto y en la línea sobre el titular |
+| `data-email` | `hola@tudominio.co` | Email en Contacto y en el pie, y la opción «Abrir el mensaje en tu correo» |
+| `data-whatsapp` | `573001234567` (solo cifras, con el prefijo 57) | Botón flotante, dato en Contacto y en el pie, y «Enviarlo por WhatsApp» en el selector |
+| `data-ciudad` | `Bogotá` | Ciudad en Contacto, en el pie y en la línea sobre el titular |
 | `data-instagram`, `data-linkedin` | `https://…` (dirección completa) | Enlace en el pie |
+| `data-nit` | `900123456-7` | «NIT …» junto al © del pie |
 
 ### Aviso legal: `public/aviso-legal.html`
 Cambia cada «Pendiente» (en rojo) por el dato real: nombre o razón social, NIT o cédula, domicilio, teléfono y email. **El Estatuto del Consumidor (Ley 1480 de 2011) exige identificar al proveedor antes de publicar.** Usa ese mismo email para las consultas y reclamos de datos personales (Ley 1581 de 2012), que la política de `privacidad.html` remite al aviso legal.
 
-### Proyectos reales
-Cuando haya 2 o 3 proyectos publicados y con permiso del cliente, añade una sección «Trabajo» después de «Proceso» (hay un comentario en `index.html` que indica dónde). Es lo que más confianza da a un cliente nuevo.
+### Proyectos reales: sección «Trabajo»
+Ya está en `index.html` (después de «Servicios»), vacía y oculta. Copia el modelo `<article class="caso">` del comentario que tiene encima dentro de `<div class="trabajo__lista">`, uno por proyecto publicado y con permiso del cliente, con la captura en `public/img/trabajo/` (1440×900). En cuanto hay un caso, la sección y su enlace en el menú y en el pie aparecen solos. Es lo que más confianza da a un cliente nuevo.
+
+### Equipo: sección «Estudio»
+Igual que «Trabajo»: copia el modelo `<article class="persona">` dentro de `<div class="estudio__lista">`, con un retrato vertical en `public/img/equipo/` (600×750). Aparece sola, con su enlace, en cuanto hay una persona.
+
+### Precio orientativo de cada servicio
+Cada servicio tiene `<p class="servicio__precio" data-desde="">`. Escribe el precio mínimo en pesos, solo cifras (`data-desde="3500000"`), y se muestra «Desde $3.500.000 COP · cotización cerrada por escrito». Vacío, se queda «Cotización cerrada tras la primera conversación».
 
 ### Rangos de presupuesto del selector
 Las opciones «Menos de 5 millones de pesos», etc. están en `index.html` y en `public/js/recomendador.js` con el mismo texto (una prueba comprueba que coinciden). Ajústalos a sus tarifas.
@@ -91,7 +98,7 @@ Otras variables: `PORT` (por defecto `3000`), `HOST` (`127.0.0.1`) y `DATA_DIR` 
 │  ├─ css/estilos.css     todo el estilo; solo anima transform y opacity
 │  ├─ js/arranque.js      en <head>: activa las entradas si hay movimiento permitido
 │  ├─ js/recomendador.js  reglas del selector «¿Qué necesitas?»
-│  ├─ js/interacciones.js titular, servicios, selector, datos de contacto y envío del formulario
+│  ├─ js/interacciones.js cabecera y menú, titular, servicios, precios, selector, datos de contacto y envío
 │  ├─ fonts/              Geist y Geist Mono (woff2, licencia OFL)
 │  ├─ img/logo-blanco.png, favicon.svg, share.png (imagen para compartir, 1440×900)
 ├─ iniciar-catalogos.cmd  doble clic: abre la app de catálogos (sección 9)
@@ -112,10 +119,12 @@ Otras variables: `PORT` (por defecto `3000`), `HOST` (`127.0.0.1`) y `DATA_DIR` 
 |---|---|
 | Inicio | Titular, entradilla, «Pedir cotización» y «No sé qué necesito»; ilustración de una web en navegador y celular |
 | Lo que incluye | Cuatro compromisos: diseño a medida, primero el celular, rápida y accesible, tuya de verdad |
-| Servicios | Sitios web, Tiendas online, Producto digital: qué incluye cada uno, esquema ilustrado y enlace que rellena el formulario |
+| Servicios | Sitios web, Tiendas online, Producto digital: qué incluye cada uno, precio «Desde» (si está relleno), esquema ilustrado y enlace que rellena el formulario |
+| Trabajo | Casos publicados (solo aparece si hay alguno) |
 | Proceso | Cuatro pasos con lo que recibe el cliente en cada uno (tarjetas que se apilan al hacer scroll) |
 | Cómo trabajamos | Frase que se ilumina palabra a palabra |
 | ¿Qué necesitas? | Tres preguntas → servicio recomendado y formulario prerrellenado |
+| Estudio | Las personas del equipo (solo aparece si hay alguna) |
 | Preguntas frecuentes | Seis preguntas (también como datos estructurados `FAQPage` para Google) |
 | Contacto | Qué pasa después de enviar, datos de contacto (si están rellenos) y el formulario |
 

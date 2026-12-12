@@ -57,22 +57,25 @@
 </script>
 <script src="js/arranque.js"></script>
 </head>
-<!-- Datos de contacto del estudio. Mientras un atributo esté vacío, ese dato no aparece en la página.
+<!-- Datos del estudio. Mientras un atributo esté vacío, ese dato no aparece en la página.
      data-email: hola@tudominio.co · data-whatsapp: solo cifras con prefijo (573001234567) · data-ciudad: Bogotá
-     data-instagram / data-linkedin: dirección completa del perfil (https://…) -->
-<body data-email="" data-whatsapp="" data-ciudad="" data-instagram="" data-linkedin="">
+     data-instagram / data-linkedin: dirección completa del perfil (https://…) · data-nit: 900123456-7 (sale en el pie) -->
+<body data-email="" data-whatsapp="" data-ciudad="" data-instagram="" data-linkedin="" data-nit="">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-<header class="cabecera">
+<!-- "Trabajo" y "Estudio" solo aparecen (aquí y en el pie) cuando sus secciones tienen contenido -->
+<header class="cabecera" data-cabecera>
   <a class="cabecera__logo" href="#inicio"><img src="img/logo-blanco.png" width="173" height="32" alt="Distrito Studio"></a>
-  <nav class="cabecera__nav" aria-label="Principal">
+  <nav class="cabecera__nav" id="menu" aria-label="Principal">
     <a class="enlace" href="#servicios">Servicios</a>
+    <a class="enlace" href="#trabajo">Trabajo</a>
     <a class="enlace" href="#proceso">Proceso</a>
-    <a class="destacado" href="#elegir"><span class="destacado__punto" aria-hidden="true"></span>¿Qué necesitas?</a>
+    <a class="enlace" href="#estudio">Estudio</a>
     <a class="enlace" href="#preguntas">Preguntas</a>
-    <a class="enlace" href="#contacto">Contacto</a>
+    <a class="destacado" href="#elegir"><span class="destacado__punto" aria-hidden="true"></span>¿Qué necesitas?</a>
   </nav>
-  <a class="boton boton--principal boton--cabecera" href="#contacto">Pedir cotización</a>
+  <a class="boton boton--principal boton--cabecera" href="#contacto"><span class="texto-largo">Pedir cotización</span><span class="texto-corto" aria-hidden="true">Cotizar</span></a>
+  <button class="cabecera__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu hidden><span class="cabecera__icono" aria-hidden="true"></span>Menú</button>
 </header>
 
 <main id="contenido">
@@ -173,6 +176,8 @@
       <p class="servicios__ayuda">Pasa el cursor o toca cada uno para ver qué incluye.</p>
     </div>
 
+    <!-- Precio orientativo: escriban en data-desde="" de cada servicio el precio mínimo en pesos, solo cifras
+         (por ejemplo data-desde="3500000"). Vacío, se queda el texto de la cotización cerrada. -->
     <div class="servicios__lista" data-servicios>
       <details class="servicio" name="servicio" data-servicio="web" open>
         <summary class="servicio__fila" data-revela="lado">
@@ -188,7 +193,7 @@
             <li>Formulario de contacto que te llega por email</li>
             <li>Preparada para aparecer en Google</li>
           </ul>
-          <p class="servicio__precio">Cotización cerrada tras la primera conversación</p>
+          <p class="servicio__precio" data-desde="">Cotización cerrada tras la primera conversación</p>
           <a class="enlace enlace--fuerte" href="#contacto" data-prellenar="web">Pedir cotización de una web <span aria-hidden="true">→</span></a>
           <figure class="muestra" data-muestra>
             <svg viewBox="0 0 480 300" role="img" aria-label="Esquema de una web de empresa: menú, titular, botón y tres bloques de contenido">
@@ -222,7 +227,7 @@
             <li>Panel para que actualices tú los productos</li>
             <li>Avisos de pedido por email</li>
           </ul>
-          <p class="servicio__precio">Cotización cerrada tras la primera conversación</p>
+          <p class="servicio__precio" data-desde="">Cotización cerrada tras la primera conversación</p>
           <a class="enlace enlace--fuerte" href="#contacto" data-prellenar="tienda">Pedir cotización de una tienda <span aria-hidden="true">→</span></a>
           <figure class="muestra" data-muestra>
             <svg viewBox="0 0 480 300" role="img" aria-label="Esquema de una tienda online: menú con carrito, filtros y una cuadrícula de productos con precio y botón de compra">
@@ -259,7 +264,7 @@
             <li>Conexión con las herramientas que ya usas</li>
             <li>Funciona en el computador y en el celular</li>
           </ul>
-          <p class="servicio__precio">Cotización cerrada tras la primera conversación</p>
+          <p class="servicio__precio" data-desde="">Cotización cerrada tras la primera conversación</p>
           <a class="enlace enlace--fuerte" href="#contacto" data-prellenar="producto">Pedir cotización de una app <span aria-hidden="true">→</span></a>
           <figure class="muestra" data-muestra>
             <svg viewBox="0 0 480 300" role="img" aria-label="Esquema de una aplicación web: barra lateral, un gráfico, una tabla de registros y un panel de detalle">
@@ -289,6 +294,29 @@
 
   </section>
 
+  <!-- TRABAJO: la sección y su enlace en el menú aparecen solos en cuanto haya al menos un <article class="caso">.
+       Un caso por proyecto publicado, siempre con permiso del cliente. Captura en img/trabajo/ (1440×900, .webp o .jpg).
+       La cita es opcional: solo palabras reales del cliente, con su nombre.
+    <article class="caso" data-revela="sube">
+      <a class="caso__imagen" href="https://web-del-cliente.co" target="_blank" rel="noopener">
+        <img src="img/trabajo/cliente.webp" width="1440" height="900" alt="Página de inicio de la web de Cliente" loading="lazy">
+      </a>
+      <p class="caso__sector">Restaurante · Medellín · 2026</p>
+      <h3 class="caso__cliente">Nombre del cliente</h3>
+      <p class="caso__que">Qué se hizo y qué cambió para el negocio, en una o dos frases.</p>
+      <ul class="caso__etiquetas"><li>Sitio web</li><li>Reservas online</li></ul>
+      <blockquote class="caso__cita"><p>Lo que dijo el cliente.</p><footer>Nombre Apellido, cargo</footer></blockquote>
+    </article> -->
+  <section class="trabajo" id="trabajo" aria-labelledby="trabajo-titulo">
+    <div class="trabajo__cabeza" data-revela="sube">
+      <p class="etiqueta">Proyectos publicados</p>
+      <h2 id="trabajo-titulo">Trabajo</h2>
+      <p class="trabajo__ayuda">Webs, tiendas y apps que ya están funcionando para nuestros clientes.</p>
+    </div>
+    <div class="trabajo__lista">
+    </div>
+  </section>
+
   <!-- 3 · PROCESO: las tarjetas se apilan al hacer scroll (position: sticky, sin JavaScript).
        Cuando haya proyectos publicados, añadan aquí una sección "Trabajo" con 2 o 3 casos reales:
        cliente, sector, qué se hizo, captura y enlace (siempre con permiso del cliente). -->
@@ -299,46 +327,46 @@
       <p class="proceso__ayuda">Sabes en todo momento qué estamos haciendo, cuándo lo tendrás y cuánto cuesta.</p>
     </div>
     <ol class="pasos-proceso">
-      <li class="paso" data-revela="sube">
-        <div class="paso__texto">
+      <li class="paso">
+        <div class="paso__texto" data-revela="sube">
           <span class="paso__num">01</span>
           <h3 class="paso__titulo">Nos cuentas el proyecto</h3>
           <p class="paso__que">Llenas el formulario con lo que sepas hoy: qué quieres conseguir, si ya tienes web y para cuándo lo necesitas.</p>
         </div>
-        <div class="paso__recibes">
+        <div class="paso__recibes" data-revela="sube" data-retardo="1">
           <p class="etiqueta">Lo que recibes</p>
           <ul><li>Respuesta por email, con preguntas concretas o una primera idea</li><li>Una llamada si hace falta para entender tu negocio</li></ul>
         </div>
       </li>
-      <li class="paso" data-revela="sube">
-        <div class="paso__texto">
+      <li class="paso">
+        <div class="paso__texto" data-revela="sube">
           <span class="paso__num">02</span>
           <h3 class="paso__titulo">Propuesta y cotización</h3>
           <p class="paso__que">Te enviamos por escrito qué vamos a hacer, en qué plazo y cuánto cuesta. Sin letra pequeña.</p>
         </div>
-        <div class="paso__recibes">
+        <div class="paso__recibes" data-revela="sube" data-retardo="1">
           <p class="etiqueta">Lo que recibes</p>
           <ul><li>Alcance detallado, página por página</li><li>Fecha de entrega</li><li>Precio cerrado</li></ul>
         </div>
       </li>
-      <li class="paso" data-revela="sube">
-        <div class="paso__texto">
+      <li class="paso">
+        <div class="paso__texto" data-revela="sube">
           <span class="paso__num">03</span>
           <h3 class="paso__titulo">Diseño y desarrollo</h3>
           <p class="paso__que">Diseñamos primero para el celular, te enseñamos avances y lo ajustamos contigo antes de programar cada parte.</p>
         </div>
-        <div class="paso__recibes">
+        <div class="paso__recibes" data-revela="sube" data-retardo="1">
           <p class="etiqueta">Lo que recibes</p>
           <ul><li>El diseño para revisarlo antes de programar</li><li>Una versión de prueba en internet para verla en tu celular</li></ul>
         </div>
       </li>
-      <li class="paso" data-revela="sube">
-        <div class="paso__texto">
+      <li class="paso">
+        <div class="paso__texto" data-revela="sube">
           <span class="paso__num">04</span>
           <h3 class="paso__titulo">Publicación</h3>
           <p class="paso__que">La publicamos en tu dominio, comprobamos que todo funciona y te enseñamos a actualizarla.</p>
         </div>
-        <div class="paso__recibes">
+        <div class="paso__recibes" data-revela="sube" data-retardo="1">
           <p class="etiqueta">Lo que recibes</p>
           <ul><li>Tu web publicada y funcionando</li><li>Accesos y código a tu nombre</li><li>Acompañamiento los primeros días</li></ul>
         </div>
@@ -416,6 +444,25 @@
       <!-- Sin JavaScript no hay recomendación: queda el enlace directo -->
       <p class="sin-js">¿Lo tienes? <a class="enlace enlace--fuerte" href="#contacto">Cuéntanoslo en el formulario</a>.</p>
     </form>
+  </section>
+
+  <!-- ESTUDIO: la sección y su enlace aparecen solos en cuanto haya al menos un <article class="persona">.
+       Foto en img/equipo/ (retrato vertical, 600×750).
+    <article class="persona" data-revela="sube">
+      <img class="persona__foto" src="img/equipo/nombre.webp" width="600" height="750" alt="Retrato de Nombre Apellido" loading="lazy">
+      <h3 class="persona__nombre">Nombre Apellido</h3>
+      <p class="persona__rol">Diseño y desarrollo</p>
+      <p class="persona__bio">Dos líneas sobre su experiencia y de qué se encarga en cada proyecto.</p>
+      <a class="enlace enlace--fuerte" href="https://www.linkedin.com/in/usuario" target="_blank" rel="noopener">LinkedIn</a>
+    </article> -->
+  <section class="estudio" id="estudio" aria-labelledby="estudio-titulo">
+    <div class="estudio__cabeza" data-revela="sube">
+      <p class="etiqueta">Quiénes somos</p>
+      <h2 id="estudio-titulo">Estudio</h2>
+      <p class="estudio__ayuda">Hablas directamente con las personas que diseñan y programan tu proyecto.</p>
+    </div>
+    <div class="estudio__lista">
+    </div>
   </section>
 
   <!-- 6 · PREGUNTAS FRECUENTES (el mismo texto está en los datos estructurados FAQPage del <head>) -->
@@ -513,13 +560,20 @@
   <img class="pie__logo" src="img/logo-blanco.png" width="216" height="40" alt="Distrito Studio" loading="lazy">
   <nav class="pie__nav" aria-label="Pie">
     <a class="enlace" href="#servicios">Servicios</a>
+    <a class="enlace" href="#trabajo">Trabajo</a>
     <a class="enlace" href="#proceso">Proceso</a>
+    <a class="enlace" href="#estudio">Estudio</a>
     <a class="enlace" href="#elegir">¿Qué necesitas?</a>
     <a class="enlace" href="#preguntas">Preguntas</a>
     <a class="enlace" href="#contacto">Contacto</a>
   </nav>
+  <dl class="pie__contacto" data-datos hidden>
+    <div data-dato="email" hidden><dt>Email</dt><dd><a class="enlace" data-contacto-email></a></dd></div>
+    <div data-whatsapp-dato hidden><dt>WhatsApp</dt><dd><a class="enlace" data-whatsapp-enlace data-whatsapp-texto="Hola, vengo de la web de Distrito Studio y quiero hablar de un proyecto." target="_blank" rel="noopener" hidden>Escríbenos</a></dd></div>
+    <div data-dato="ciudad" hidden><dt>Dónde</dt><dd data-contacto-ciudad></dd></div>
+  </dl>
   <div class="pie__legal">
-    <p>© 2026 Distrito Studio</p>
+    <p>© 2026 Distrito Studio<span data-nit-texto hidden></span></p>
     <nav class="pie__enlaces" aria-label="Legal y redes">
       <a class="enlace" href="privacidad.html">Tratamiento de datos</a>
       <a class="enlace" href="aviso-legal.html">Aviso legal</a>

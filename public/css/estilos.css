@@ -32,7 +32,7 @@
   --margen: clamp(1.25rem, 5vw, 5rem);
   --seccion: clamp(4.5rem, 11vw, 10rem);
   --curva: cubic-bezier(0.2, 0.7, 0.2, 1);
-  --alto-cabecera: 0px;
+  --alto-cabecera: 64px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -92,13 +92,38 @@ h2 { font: 650 clamp(2.25rem, 1.2rem + 4vw, 4.25rem)/1 var(--letra-titular); let
 .botones { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; }
 
 /* ---------- Cabecera ---------- */
-.cabecera { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.25rem 1rem; padding: 0.9rem var(--margen) 0.25rem; background: var(--papel); border-bottom: 1px solid var(--linea); }
+.cabecera { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.25rem 1rem; padding: 0.9rem var(--margen) 0.25rem; background: var(--papel); border-bottom: 1px solid var(--linea); }
 .cabecera__logo img { height: 28px; width: auto; }
 .cabecera__nav { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 1.25rem; font-size: 0.95rem; font-weight: 500; }
 .cabecera__nav .enlace { padding-block: 0.6rem; }
 /* En móvil la cabecera cabe en una línea: "Proceso" y "Preguntas" siguen en el pie y a un scroll de distancia */
-@media (max-width: 639px) { .cabecera__nav a[href="#proceso"], .cabecera__nav a[href="#preguntas"] { display: none; } .cabecera__nav { gap: 0 1rem; } }
+@media (max-width: 639px) { .cabecera:not(.cabecera--menu) .cabecera__nav a[href="#proceso"], .cabecera:not(.cabecera--menu) .cabecera__nav a[href="#preguntas"] { display: none; } .cabecera__nav { gap: 0 1rem; } }
 .boton--cabecera { min-height: 44px; padding: 0 1rem; font-size: 0.9rem; }
+/* En celular el botón dice "Cotizar"; el lector de pantalla sigue leyendo "Pedir cotización" */
+.texto-corto { display: none; }
+@media (max-width: 479px) {
+  .cabecera--menu .texto-largo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .cabecera--menu .texto-corto { display: inline; }
+}
+
+/* Menú desplegable (lo activa js/interacciones.js por debajo de 1200 px, donde los seis enlaces ya no caben en una fila) */
+.cabecera__menu { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 44px; padding: 0 0.85rem; border: 1px solid var(--linea); border-radius: 6px;
+  background: none; color: var(--tinta); font: 600 0.95rem/1 var(--letra); cursor: pointer; }
+.cabecera__icono { position: relative; width: 16px; height: 2px; background: currentColor; }
+.cabecera__icono::before, .cabecera__icono::after { content: ""; position: absolute; left: 0; width: 100%; height: 2px; background: currentColor; transition: transform 0.25s var(--curva); }
+.cabecera__icono::before { transform: translateY(-5px); }
+.cabecera__icono::after { transform: translateY(5px); }
+.menu-abierto .cabecera__icono { background: transparent; }
+.menu-abierto .cabecera__icono::before { transform: rotate(45deg); }
+.menu-abierto .cabecera__icono::after { transform: rotate(-45deg); }
+.cabecera.cabecera--menu { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 0.6rem; padding: 0.6rem var(--margen); }
+.cabecera--menu .cabecera__logo img { height: 24px; }
+.cabecera--menu .cabecera__nav { grid-column: auto; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; justify-content: flex-start; flex-wrap: nowrap; gap: 0;
+  padding: 0.25rem var(--margen) 1.5rem; background: var(--papel); border-bottom: 1px solid var(--linea); box-shadow: 0 30px 50px rgba(0, 0, 0, 0.6); }
+.cabecera--menu .cabecera__nav:not([hidden]) { animation: aparece 0.25s var(--curva) both; }
+.cabecera--menu .cabecera__nav .enlace { padding-block: 0.95rem; font-size: 1.25rem; font-weight: 600; border-bottom: 1px solid var(--linea); }
+.cabecera--menu .cabecera__nav .enlace::after { display: none; }
+.cabecera--menu .destacado { align-self: flex-start; min-height: 44px; margin-block: 1.25rem 0; font-size: 1.05rem; }
 /* "¿Qué necesitas?" destacado en la cabecera: píldora con contorno lila y un punto que late */
 .destacado { position: relative; display: inline-flex; align-items: center; gap: 0.5rem; align-self: center; min-height: 36px; margin-block: 0.3rem; padding: 0 0.85rem;
   border: 1px solid var(--lila); border-radius: 999px; color: var(--tinta); text-decoration: none; transition: transform 0.2s var(--curva); }
@@ -187,6 +212,32 @@ h2 { font: 650 clamp(2.25rem, 1.2rem + 4vw, 4.25rem)/1 var(--letra-titular); let
 /* En escritorio la muestra va en un marco morado: lo más llamativo de la sección */
 @media (min-width: 1024px) { .muestra { padding: 8px; border-radius: 14px; background: var(--morado); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); } }
 
+
+/* ---------- Trabajo y Estudio: se muestran solos cuando tienen casos o personas ---------- */
+.trabajo, .estudio { padding: var(--seccion) var(--margen); border-top: 1px solid var(--linea); }
+.trabajo:not(:has(.caso)), .estudio:not(:has(.persona)),
+body:not(:has(.caso)) a[href="#trabajo"], body:not(:has(.persona)) a[href="#estudio"] { display: none; }
+.trabajo__cabeza, .estudio__cabeza { display: grid; gap: 0.75rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+.trabajo__ayuda, .estudio__ayuda { color: var(--gris); max-width: 40ch; }
+.trabajo__lista { display: grid; gap: 3rem; }
+.caso { display: grid; gap: 0.6rem; align-content: start; }
+.caso__imagen { display: block; overflow: hidden; margin-bottom: 0.75rem; border: 1px solid var(--linea); border-radius: 12px; background: var(--tono); }
+.caso__imagen img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: transform 0.6s var(--curva); }
+.caso__imagen:hover img { transform: scale(1.03); }
+.caso__sector { font: 500 0.8125rem/1.4 var(--mono); color: var(--gris); }
+.caso__cliente { margin: 0; font: 650 clamp(1.6rem, 1.1rem + 1.6vw, 2.25rem)/1.05 var(--letra-titular); letter-spacing: -0.035em; }
+.caso__que { max-width: 48ch; color: var(--gris); }
+.caso__etiquetas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.25rem 0 0; padding: 0; list-style: none; }
+.caso__etiquetas li { padding: 0.3rem 0.75rem; border: 1px solid var(--linea); border-radius: 999px; font-size: 0.875rem; }
+.caso__cita { margin: 0.75rem 0 0; padding: 0.25rem 0 0.25rem 1.1rem; border-left: 3px solid var(--lila); }
+.caso__cita p { font-size: 1.125rem; }
+.caso__cita footer { margin-top: 0.5rem; font: 500 0.8125rem/1.4 var(--mono); color: var(--gris); }
+.estudio__lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 2.5rem 1.5rem; }
+.persona { display: grid; gap: 0.4rem; align-content: start; }
+.persona__foto { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 0.75rem; border-radius: 12px; background: var(--tono); }
+.persona__nombre { margin: 0; font: 650 1.5rem/1.1 var(--letra-titular); letter-spacing: -0.03em; }
+.persona__rol { font: 500 0.8125rem/1.4 var(--mono); color: var(--lila); }
+.persona__bio { color: var(--gris); max-width: 38ch; }
 
 /* ---------- Proceso: tarjetas que se apilan al hacer scroll ---------- */
 .proceso { padding: var(--seccion) var(--margen); border-top: 1px solid var(--linea); }
@@ -315,22 +366,25 @@ h2 { font: 650 clamp(2.25rem, 1.2rem + 4vw, 4.25rem)/1 var(--letra-titular); let
 .pie__marca { grid-column: 1 / -1; margin-bottom: clamp(1rem, 3vw, 2.5rem); font: 700 clamp(4.5rem, 1rem + 19vw, 20rem)/0.8 var(--letra-titular); letter-spacing: -0.065em; color: var(--morado); white-space: nowrap; }
 .pie__logo { height: 36px; width: auto; }
 .pie__nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.pie__contacto { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 0; }
+.pie__contacto dt { font: 500 0.8125rem/1.4 var(--mono); color: var(--gris); }
+.pie__contacto dd { margin: 0; font-weight: 600; }
 .pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--linea); color: var(--gris); font-size: 0.875rem; }
 .pie__enlaces { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 
 /* ---------- Entradas al hacer scroll (solo si arranque.js puso .anima) ---------- */
 .anima [data-revela] { opacity: 0; }
-.anima [data-revela="sube"] { transform: translateY(28px); }
-.anima [data-revela="lado"] { transform: translateX(-36px); }
+.anima [data-revela="sube"] { transform: translateY(16px); }
+.anima [data-revela="lado"] { transform: translateX(-24px); }
 .anima [data-revela].visto { opacity: 1; transform: none;
-  transition: opacity 0.7s var(--curva), transform 0.9s var(--curva); transition-delay: calc(var(--orden, 0) * 90ms); }
-.anima [data-revela="fundido"].visto { transition-duration: 1.1s; }
-.anima [data-retardo="1"].visto { transition-delay: 160ms; }
+  transition: opacity 0.45s var(--curva), transform 0.6s var(--curva); transition-delay: calc(var(--orden, 0) * 60ms); }
+.anima [data-revela="fundido"].visto { transition-duration: 0.6s; }
+.anima [data-retardo="1"].visto { transition-delay: 100ms; }
 /* El titular entra línea a línea al cargar */
 .anima .titular__linea { opacity: 0; transform: translateY(0.3em); }
-.anima.listo .titular__linea { opacity: 1; transform: none; transition: opacity 0.6s var(--curva), transform 0.8s var(--curva); }
-.anima.listo .titular__linea:nth-child(2) { transition-delay: 90ms; }
-.anima.listo .titular__linea:nth-child(3) { transition-delay: 180ms; }
+.anima.listo .titular__linea { opacity: 1; transform: none; transition: opacity 0.45s var(--curva), transform 0.6s var(--curva); }
+.anima.listo .titular__linea:nth-child(2) { transition-delay: 60ms; }
+.anima.listo .titular__linea:nth-child(3) { transition-delay: 120ms; }
 
 @keyframes aparece { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes late { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
@@ -346,13 +400,12 @@ h2 { font: 650 clamp(2.25rem, 1.2rem + 4vw, 4.25rem)/1 var(--letra-titular); let
   .incluye__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; }
   .pie { grid-template-columns: auto 1fr; align-items: center; }
   .pie__nav { justify-content: flex-end; }
-  .pie__legal { grid-column: 1 / -1; }
+  .pie__legal, .pie__contacto { grid-column: 1 / -1; }
 }
 
 /* ---------- Escritorio ---------- */
 @media (min-width: 1024px) {
   :root { --alto-cabecera: 77px; }
-  .cabecera { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid var(--linea); }
   .boton--cabecera { padding: 0 1.25rem; font-size: 0.95rem; }
 
   /* Composición asimétrica: la segunda línea del titular entra sangrada */
@@ -363,7 +416,7 @@ h2 { font: 650 clamp(2.25rem, 1.2rem + 4vw, 4.25rem)/1 var(--letra-titular); let
   .incluye__lista { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.5rem; }
   .incluye__lista li { padding-right: 1rem; }
 
-  .servicios__cabeza { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; align-items: end; }
+  .servicios__cabeza, .proceso__cabeza, .trabajo__cabeza, .estudio__cabeza { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; align-items: last baseline; }
   .servicios__cabeza .etiqueta { grid-column: 1 / span 2; }
   .servicios__cabeza h2 { grid-column: 3 / span 5; }
   .servicios__ayuda { grid-column: 9 / -1; justify-self: end; }
@@ -372,10 +425,12 @@ h2 { font: 650 clamp(2.25rem, 1.2rem + 4vw, 4.25rem)/1 var(--letra-titular); let
   .servicio:first-child { border-top: 1px solid var(--tinta); }
   .servicio__detalle { position: absolute; top: 0; right: 0; width: 34%; padding: 1.25rem 0 0; }
 
-  .proceso__cabeza { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; align-items: end; }
-  .proceso__cabeza .etiqueta { grid-column: 1 / span 2; }
-  .proceso__cabeza h2 { grid-column: 3 / span 5; }
-  .proceso__ayuda { grid-column: 9 / -1; justify-self: end; text-align: right; }
+  .proceso__cabeza .etiqueta, .trabajo__cabeza .etiqueta, .estudio__cabeza .etiqueta { grid-column: 1 / span 2; }
+  .proceso__cabeza h2, .trabajo__cabeza h2, .estudio__cabeza h2 { grid-column: 3 / span 5; }
+  .proceso__ayuda, .trabajo__ayuda, .estudio__ayuda { grid-column: 9 / -1; justify-self: end; text-align: right; }
+  .trabajo__lista { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; row-gap: 4rem; }
+  /* Columnas desfasadas: la segunda baja un poco, como una revista */
+  .caso:nth-child(2n) { margin-top: 6rem; }
   /* Cada tarjeta se queda pegada un poco más abajo que la anterior: al bajar se apilan */
   .pasos-proceso { gap: 3rem; }
   .paso { position: sticky; top: calc(var(--alto-cabecera) + 1.5rem); grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 1.5rem; min-height: 20rem;
@@ -416,7 +471,7 @@ h2 { font: 650 clamp(2.25rem, 1.2rem + 4vw, 4.25rem)/1 var(--letra-titular); let
   .servicio__fila:hover .servicio__nombre, .servicio[open] .servicio__nombre { transform: none; }
   .faq__signo { transition: none; }
   .destacado__punto::after { display: none; }
-  .whatsapp-flotante:hover, .whatsapp-flotante:active, .destacado:active { transform: none; }
+  .whatsapp-flotante:hover, .whatsapp-flotante:active, .destacado:active, .caso__imagen:hover img { transform: none; }
 }
 
 /* ---------- Páginas legales y 404 ---------- */
