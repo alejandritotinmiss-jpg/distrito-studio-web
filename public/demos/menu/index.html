@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Mesa · Menú digital (demo de Distrito Studio)</title>
+<meta name="description" content="Demo de menú digital para restaurantes hecha por Distrito Studio. La Mesa es un restaurante ficticio.">
+<!-- Demo: el restaurante no existe, así que no debe aparecer en buscadores -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6efe4">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+<p class="aviso-demo">
+  <span class="aviso-demo__etiqueta">Demo</span>
+  La Mesa es un restaurante ficticio. Este menú lo hizo <a href="../../">Distrito Studio</a>.
+</p>
+
+<header class="cabecera">
+  <p class="cabecera__tipo">Cocina colombiana</p>
+  <h1 class="cabecera__nombre">La Mesa</h1>
+  <p class="cabecera__estado" id="estado" aria-live="polite">Lun a sáb · 12:00 m. a 3:00 p. m. y 6:00 a 10:00 p. m.</p>
+</header>
+
+<nav class="categorias" aria-label="Secciones del menú">
+  <ul class="categorias__lista" id="categorias"></ul>
+</nav>
+
+<div class="herramientas">
+  <label class="buscador">
+    <span class="sr-only">Buscar un plato</span>
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input type="search" id="buscar" placeholder="Buscar: ajiaco, limonada…" autocomplete="off">
+  </label>
+  <button type="button" class="filtro" id="filtro-veg" aria-pressed="false">Vegetariano</button>
+</div>
+
+<main class="menu" id="menu"></main>
+<p class="menu__vacio" id="vacio" hidden>No hay platos con esa búsqueda.</p>
+
+<footer class="pie">
+  <p class="pie__titulo">¿Quieres un menú así para tu restaurante?</p>
+  <p>Se actualiza desde el celular: precios, platos agotados y el almuerzo del día. Los pedidos llegan a tu WhatsApp.</p>
+  <a class="pie__boton" id="contacto-estudio" href="../../#contacto">Hablar con Distrito Studio</a>
+  <p class="pie__nota">Los platos y precios de esta página son de ejemplo.</p>
+</footer>
+
+<!-- Barra del pedido: aparece al agregar el primer plato -->
+<div class="barra" id="barra" hidden>
+  <button type="button" class="barra__boton" id="abrir-pedido">
+    <span class="barra__cantidad" id="barra-cantidad">0</span>
+    <span>Ver pedido</span>
+    <span class="barra__total" id="barra-total">$0</span>
+  </button>
+</div>
+
+<!-- Hoja del pedido -->
+<dialog class="hoja" id="hoja" aria-labelledby="hoja-titulo">
+  <div class="hoja__cuerpo">
+    <div class="hoja__cabeza">
+      <h2 id="hoja-titulo">Tu pedido</h2>
+      <button type="button" class="hoja__cerrar" id="cerrar-pedido" aria-label="Cerrar">×</button>
+    </div>
+    <ul class="pedido" id="pedido"></ul>
+
+    <fieldset class="entrega">
+      <legend>¿Cómo lo quieres?</legend>
+      <label><input type="radio" name="entrega" value="mesa" checked> En la mesa</label>
+      <label><input type="radio" name="entrega" value="recoger"> Para recoger</label>
+      <label><input type="radio" name="entrega" value="domicilio"> Domicilio</label>
+    </fieldset>
+    <label class="campo" id="campo-mesa">
+      <span>Número de mesa</span>
+      <input type="text" inputmode="numeric" id="mesa" maxlength="3" placeholder="Ej.: 4">
+    </label>
+    <label class="campo">
+      <span>Nota para la cocina <small>(opcional)</small></span>
+      <input type="text" id="nota" maxlength="120" placeholder="Ej.: sin cebolla">
+    </label>
+
+    <div class="hoja__total">
+      <span>Total</span>
+      <strong id="hoja-total">$0</strong>
+    </div>
+    <button type="button" class="hoja__enviar" id="enviar">Enviar pedido por WhatsApp</button>
+  </div>
+
+  <!-- Vista previa del mensaje: en el demo no se envía a nadie -->
+  <div class="previa" id="previa" hidden>
+    <h2 class="previa__titulo">Así le llega al restaurante</h2>
+    <div class="previa__chat">
+      <p class="previa__burbuja" id="previa-mensaje"></p>
+    </div>
+    <p class="previa__nota">Es un demo: este mensaje no se envió. En un restaurante real, se abre WhatsApp con el pedido listo para enviar al número del negocio.</p>
+    <a class="previa__estudio" id="previa-estudio" href="../../#contacto">Quiero esto en mi restaurante</a>
+    <button type="button" class="previa__volver" id="volver">Volver al menú</button>
+  </div>
+</dialog>
+
+<script src="menu.js"></script>
+</body>
+</html>

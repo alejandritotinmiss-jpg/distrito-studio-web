@@ -94,8 +94,8 @@ describe('contenido profesional: nada inventado ni de relleno', () => {
   });
 
   test('los datos de contacto salen de <body data-*>: en el HTML, todo lo que depende de ellos está oculto', () => {
-    // El WhatsApp, si está, son solo cifras con prefijo; el resto sigue vacío hasta tener el dato real
-    assert.match(limpio, /<body data-email="" data-whatsapp="(?:\d{8,15})?" data-ciudad="" data-instagram="" data-linkedin="" data-nit="" data-destino-formulario="">/);
+    // El WhatsApp, si está, son solo cifras con prefijo; el Instagram, si está, la dirección completa del perfil; el resto sigue vacío hasta tener el dato real
+    assert.match(limpio, /<body data-email="" data-whatsapp="(?:\d{8,15})?" data-ciudad="" data-instagram="(?:https:\/\/www\.instagram\.com\/[A-Za-z0-9._]+\/)?" data-linkedin="" data-nit="" data-destino-formulario="">/);
     const piezas = [...limpio.matchAll(/<[a-z]+\b[^>]*\bdata-(?:whatsapp-(?:enlace|dato|resultado)|dato|datos|red|ciudad-texto)\b[^>]*>/g)].map((m) => m[0]);
     assert.ok(piezas.length >= 9);
     for (const p of piezas) assert.match(p, /\bhidden\b/, p);
@@ -287,5 +287,29 @@ describe('movimiento', () => {
   test('hay regla de movimiento reducido en CSS y en JS', () => {
     assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
     assert.match(js, /prefers-reduced-motion: reduce/);
+  });
+});
+
+describe('demo del menú digital (public/demos/menu/)', () => {
+  const carpeta = path.join(PUBLICA, 'demos/menu');
+
+  test('dice que es un demo, no se indexa y no carga nada de fuera', async () => {
+    const demo = (await readFile(path.join(carpeta, 'index.html'), 'utf8')).replace(/<!--[\s\S]*?-->/g, '');
+    // El restaurante es ficticio: tiene que decirlo y no debe salir en buscadores
+    assert.match(demo, /restaurante ficticio/);
+    assert.match(demo, /<meta name="robots" content="noindex">/);
+    assert.doesNotMatch(demo, /\b(?:src|href)="(?:https?:)?\/\//);
+    for (const [, ruta] of demo.matchAll(/\b(?:src|href)="([^"#:][^"]*)"/g)) {
+      const destino = path.resolve(carpeta, ruta.split(/[?#]/)[0]);
+      const archivo = ruta.endsWith('/') ? path.join(destino, 'index.html') : destino;
+      await access(archivo).catch(() => assert.fail(`demos/menu: ${ruta} no existe`));
+    }
+  });
+
+  test('usa el mismo WhatsApp del estudio que la landing', async () => {
+    const menu = await readFile(path.join(carpeta, 'menu.js'), 'utf8');
+    const delEstudio = html.match(/data-whatsapp="(\d*)"/)[1];
+    assert.ok(delEstudio, 'la landing no tiene WhatsApp');
+    assert.match(menu, new RegExp(`WHATSAPP_ESTUDIO = '${delEstudio}'`));
   });
 });
