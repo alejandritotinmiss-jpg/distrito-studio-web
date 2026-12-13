@@ -205,3 +205,27 @@ Herramienta aparte de la landing para **crear catálogos de lo que sea** (produc
 - **Asistente:** entiende español natural, por ejemplo «crea un catálogo de zapatos y luego agrega Tenis blancos a 120.000», «ponlas en las botas», «una ficha por cada foto», «colócalas según el nombre», «úsala de portada», «cambia el precio de las botas a 250 mil», «sube los precios 10 %», «ponlo en lista», «fondo oscuro», «descárgalo en PDF». Si no está claro a qué ficha te refieres, pregunta con botones. Todo se puede deshacer («deshaz» o Ctrl+Z). Funciona en el navegador, sin enviar nada a ningún servicio.
 - **Guardado:** automático en el navegador (IndexedDB). Es local a ese navegador y ese equipo: para pasarlo a otro, **Compartir → Copia de seguridad** y luego **Importar copia**. Borrar los datos del navegador borra los catálogos.
 - **Compartir:** PDF (ventana de impresión → «Guardar como PDF», sale solo el catálogo) o **página web .html** de un solo archivo con las imágenes dentro y galería al tocar cada ficha.
+
+---
+
+## 10. Voz en off para los reels (ElevenLabs)
+
+`herramientas/voz.mjs` convierte un guion en la voz en off de un reel con la API de ElevenLabs, sin dependencias. La CLI oficial de ElevenLabs no sirve en este equipo: Windows bloquea su ejecutable porque no está firmado.
+
+1. Guarda tu clave (sale de tu cuenta de ElevenLabs, en la sección de claves de API) y vuelve a abrir la terminal:
+   ```powershell
+   setx ELEVENLABS_API_KEY "TU_CLAVE"
+   ```
+2. Elige una voz:
+   ```powershell
+   npm run voz -- voces
+   npm run voz -- biblioteca --buscar colombiana
+   ```
+   Las de la biblioteca hay que agregarlas primero a «Mis voces» en elevenlabs.io.
+3. Genera el audio, una frase por línea en el guion:
+   ```powershell
+   npm run voz -- generar ruta\al\guion.txt --voz ID_DE_LA_VOZ
+   ```
+   Deja junto al guion el `.mp3`, un `.srt` con subtítulos de 2 a 4 palabras sincronizados y un `.json` con los tiempos. Opcionales: `--salida carpeta`, `--modelo`, `--estabilidad`, `--similitud`, `--estilo`.
+
+La clave nunca va en el código ni en el repositorio.
