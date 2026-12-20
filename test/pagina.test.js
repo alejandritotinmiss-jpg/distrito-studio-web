@@ -313,3 +313,32 @@ describe('demo del menú digital (public/demos/menu/)', () => {
     assert.match(menu, new RegExp(`WHATSAPP_ESTUDIO = '${delEstudio}'`));
   });
 });
+
+describe('demo de reservas (public/demos/reservas/)', () => {
+  const carpeta = path.join(PUBLICA, 'demos/reservas');
+
+  test('dice que es un demo, no se indexa y no carga nada de fuera', async () => {
+    const demo = (await readFile(path.join(carpeta, 'index.html'), 'utf8')).replace(/<!--[\s\S]*?-->/g, '');
+    assert.match(demo, /restaurante ficticio/);
+    assert.match(demo, /<meta name="robots" content="noindex">/);
+    assert.doesNotMatch(demo, /\b(?:src|href)="(?:https?:)?\/\//);
+    for (const [, ruta] of demo.matchAll(/\b(?:src|href)="([^"#:][^"]*)"/g)) {
+      const destino = path.resolve(carpeta, ruta.split(/[?#]/)[0]);
+      const archivo = ruta.endsWith('/') ? path.join(destino, 'index.html') : destino;
+      await access(archivo).catch(() => assert.fail(`demos/reservas: ${ruta} no existe`));
+    }
+  });
+
+  test('usa el mismo WhatsApp del estudio que la landing y no le escribe a nadie más', async () => {
+    const reservas = await readFile(path.join(carpeta, 'reservas.js'), 'utf8');
+    const delEstudio = html.match(/data-whatsapp="(\d*)"/)[1];
+    assert.match(reservas, new RegExp(`WHATSAPP_ESTUDIO = '${delEstudio}'`));
+    // El único enlace a WhatsApp es el del estudio: los mensajes al cliente son solo vista previa
+    assert.equal((reservas.match(/wa\.me/g) || []).length, 1);
+  });
+
+  test('hay regla de movimiento reducido en CSS y en JS', async () => {
+    assert.match(await readFile(path.join(carpeta, 'reservas.css'), 'utf8'), /@media \(prefers-reduced-motion: reduce\)/);
+    assert.match(await readFile(path.join(carpeta, 'reservas.js'), 'utf8'), /prefers-reduced-motion: reduce/);
+  });
+});

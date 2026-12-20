@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Mesa · Reservas (demo de Distrito Studio)</title>
+<meta name="description" content="Demo de reservas en línea para restaurantes hecha por Distrito Studio. La Mesa es un restaurante ficticio.">
+<!-- Demo: el restaurante no existe, así que no debe aparecer en buscadores -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6efe4">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="reservas.css">
+</head>
+<body>
+
+<p class="aviso-demo">
+  <span class="aviso-demo__etiqueta">Demo</span>
+  La Mesa es un restaurante ficticio. Estas reservas las hizo <a href="../../">Distrito Studio</a>.
+</p>
+
+<header class="cabecera">
+  <p class="cabecera__tipo">Cocina colombiana</p>
+  <h1 class="cabecera__nombre">La Mesa</h1>
+  <p class="cabecera__lema">Reserva tu mesa en un minuto, sin llamar.</p>
+  <a class="cabecera__carta" href="../menu/">Ver la carta</a>
+</header>
+
+<!-- Dos vistas: la del cliente y la del restaurante -->
+<div class="vistas" role="tablist" aria-label="Vista">
+  <button type="button" class="vistas__boton" role="tab" id="tab-cliente" aria-controls="vista-cliente" aria-selected="true">Reservar</button>
+  <button type="button" class="vistas__boton" role="tab" id="tab-panel" aria-controls="vista-panel" aria-selected="false" tabindex="-1">
+    Panel del restaurante <span class="vistas__num" id="tab-num" hidden>0</span>
+  </button>
+</div>
+
+<!-- ===================== Vista del cliente ===================== -->
+<main class="vista" id="vista-cliente" role="tabpanel" aria-labelledby="tab-cliente">
+  <form class="reserva" id="reserva" novalidate>
+
+    <section class="paso" aria-labelledby="t-personas">
+      <h2 class="paso__titulo" id="t-personas"><span class="paso__num">1</span> ¿Cuántos son?</h2>
+      <div class="opciones" id="personas" role="radiogroup" aria-labelledby="t-personas"></div>
+    </section>
+
+    <section class="paso" aria-labelledby="t-dia">
+      <h2 class="paso__titulo" id="t-dia"><span class="paso__num">2</span> ¿Qué día?</h2>
+      <div class="dias" id="dias" role="radiogroup" aria-labelledby="t-dia"></div>
+      <p class="paso__nota" id="nota-dia" hidden></p>
+    </section>
+
+    <section class="paso" aria-labelledby="t-hora">
+      <h2 class="paso__titulo" id="t-hora"><span class="paso__num">3</span> ¿A qué hora?</h2>
+      <div id="horas"></div>
+    </section>
+
+    <section class="paso" aria-labelledby="t-datos">
+      <h2 class="paso__titulo" id="t-datos"><span class="paso__num">4</span> ¿A nombre de quién?</h2>
+      <label class="campo">
+        <span>Nombre</span>
+        <input type="text" id="nombre" maxlength="40" autocomplete="given-name" placeholder="Ej.: Laura">
+      </label>
+      <p class="campo__error" id="error-nombre" hidden>Escribe tu nombre para apartar la mesa.</p>
+      <label class="campo">
+        <span>Celular <small>(para el recordatorio por WhatsApp)</small></span>
+        <input type="tel" id="celular" maxlength="14" inputmode="tel" autocomplete="tel-national" placeholder="Ej.: 300 123 4567">
+      </label>
+      <fieldset class="ocasion">
+        <legend>¿Es una ocasión especial? <small>(opcional)</small></legend>
+        <label><input type="radio" name="ocasion" value="" checked> No</label>
+        <label><input type="radio" name="ocasion" value="Cumpleaños"> Cumpleaños</label>
+        <label><input type="radio" name="ocasion" value="Aniversario"> Aniversario</label>
+        <label><input type="radio" name="ocasion" value="Reunión de trabajo"> Trabajo</label>
+      </fieldset>
+    </section>
+
+    <div class="resumen" id="resumen" aria-live="polite">Elige la hora para ver tu reserva.</div>
+    <p class="campo__error" id="error-hora" hidden>Elige una hora disponible.</p>
+    <button type="submit" class="confirmar" id="confirmar">Confirmar reserva</button>
+    <p class="reserva__nota">Es un demo: no se envía nada y nadie te va a escribir.</p>
+  </form>
+
+  <footer class="pie">
+    <p class="pie__titulo">¿Quieres reservas así para tu restaurante?</p>
+    <p>Tus clientes apartan mesa solos a cualquier hora, les llega el recordatorio por WhatsApp y tú ves la agenda del día en el celular.</p>
+    <a class="pie__boton" id="contacto-estudio" href="../../#contacto">Hablar con Distrito Studio</a>
+    <p class="pie__nota">Los nombres y reservas de esta página son de ejemplo.</p>
+  </footer>
+</main>
+
+<!-- ===================== Vista del restaurante ===================== -->
+<section class="vista vista--panel" id="vista-panel" role="tabpanel" aria-labelledby="tab-panel" hidden>
+  <div class="panel">
+    <div class="panel__cabeza">
+      <h2 class="panel__titulo">Agenda</h2>
+      <p class="panel__fecha" id="panel-fecha"></p>
+    </div>
+    <div class="dias dias--panel" id="dias-panel" role="radiogroup" aria-label="Día de la agenda"></div>
+
+    <div class="cifras">
+      <div class="cifra"><strong id="c-reservas">0</strong><span>reservas</span></div>
+      <div class="cifra"><strong id="c-personas">0</strong><span>personas</span></div>
+      <div class="cifra"><strong id="c-llegaron">0</strong><span>ya llegaron</span></div>
+    </div>
+
+    <div id="agenda"></div>
+    <p class="panel__vacio" id="panel-vacio" hidden>Ese día no hay reservas.</p>
+    <p class="panel__nota">Los recordatorios salen solos por WhatsApp el día anterior a las 10:00 a. m. Si alguien responde CANCELAR, la mesa se libera y vuelve a aparecer disponible.</p>
+  </div>
+</section>
+
+<!-- Confirmación y vista previa de los mensajes -->
+<dialog class="hoja" id="hoja" aria-labelledby="hoja-titulo">
+  <div class="hoja__cuerpo">
+    <div class="listo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="28" height="28"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <h2 class="hoja__titulo" id="hoja-titulo">Mesa apartada</h2>
+    <p class="hoja__detalle" id="hoja-detalle"></p>
+
+    <h3 class="previa__titulo">Así le llega al cliente</h3>
+    <div class="previa__chat">
+      <p class="previa__burbuja previa__burbuja--entra" id="msg-confirmacion"></p>
+      <p class="previa__cuando" id="msg-cuando"></p>
+      <p class="previa__burbuja previa__burbuja--entra" id="msg-recordatorio"></p>
+    </div>
+    <p class="previa__nota">Es un demo: estos mensajes no se enviaron. En un restaurante real salen solos por WhatsApp, desde el número del negocio.</p>
+
+    <button type="button" class="hoja__principal" id="ver-panel">Ver cómo lo ve el restaurante</button>
+    <button type="button" class="hoja__secundario" id="otra">Hacer otra reserva</button>
+  </div>
+</dialog>
+
+<script src="reservas.js"></script>
+</body>
+</html>
